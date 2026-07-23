@@ -1,0 +1,9 @@
+{
+    "icons": [
+      {
+        "src": "images/logomobi.png",
+        "sizes": "256x256",
+        "type": "image/png"
+      }
+    ]
+}  
