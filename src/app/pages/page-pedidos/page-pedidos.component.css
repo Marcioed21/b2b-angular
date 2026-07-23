@@ -1,0 +1,46 @@
+label, table th, table td, table div, a {
+    font-size: 0.8rem;
+}
+.table thead th {
+    border-bottom: none;
+}
+.icofont-arrow-right {
+    font-size: 1.4rem;
+}
+#pedidoModal label {
+    cursor: pointer;
+}
+.modal-body {
+    padding: 0rem 0.25rem 0rem 0.25rem !important;
+}
+.modal-header {
+    padding: 0.75rem 1rem 0.25rem 1rem !important;
+    border-bottom: none !important;
+}
+.modal-header .close {
+    padding: 1.5rem 1rem 0rem 0rem !important;
+}
+.btn {
+    padding: .34rem .7rem !important;
+}
+.buttonLeft {
+    width: 42px;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+    border-right: none !important;
+}
+.buttonMiddle {
+    width: 42px;
+    border-radius: 0px !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+.buttonRight {
+    width: 42px;
+    border-top-left-radius: 0px !important;
+    border-bottom-left-radius: 0px !important;
+    border-left: none !important;
+}
+.formSearch .form-group {
+    margin-bottom: .5rem;
+}

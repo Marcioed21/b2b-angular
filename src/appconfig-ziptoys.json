@@ -1,0 +1,9 @@
+{
+    "NAME": "ziptoys",
+    "API": "https://rest.praticocard.com.br/",
+    "API_IMAGENS": "https://zip.ind.br/images/",
+    "API_FRETE": "https://ziptoys.agilb2b.com.br",
+    "APIKEY_FRETE": "YJcrSbgDwgDKCqCexAThmsztesJDtgcYcvZtxbJzHGQyXkCgKn",
+    "API_BRANCH": "r9L7gkrRXVJu3wX2DMYdJXk8SbTr2wu4w6Zp225A-ziptoys",
+    "registroLogin": true
+}

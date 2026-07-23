@@ -1,0 +1,98 @@
+.ref {
+    font-size: 0.9rem;
+    color: silver;
+}
+.moneyVerde {
+    color: green;
+}
+.moneyImposto {
+    color: red;
+    font-weight: bold;
+}
+.moneyBig {
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin-left: 6px;
+}
+.moneyComum {
+    text-decoration: line-through;
+    font-size: 1rem;
+}
+.itemEstoque {
+    font-style: italic;
+    font-size: 0.8rem;
+    color: #888;
+}
+.icofont-whatsapp {
+    color: green;
+}
+.icofont-facebook {
+    color: #4267b2;
+}
+.table thead th {
+    border-bottom: none;
+}
+
+
+/*#listaImagens img {
+    max-width: 100px;
+    min-width: 40px;
+    width:100%;
+    margin: 0 auto;
+}*/
+#grade .form-group .form-control {
+    /*padding: .375rem .30rem;*/
+    color: #000;
+    padding: 6px 2px;
+    text-align: center;
+}
+#grade table th, #grade table th div {
+    font-size: 0.7rem;
+}
+#grade table td {
+    padding: .2rem;
+}
+#grade table td, #grade .grade-item-estampa {
+    font-size: 0.8rem;
+}
+.errorForm {
+    background-color: #ffbebe;
+}
+#grade .form-group .form-control::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+    color: #ccc;
+    opacity: 1; /* Firefox */
+}
+#grade .form-group .form-control:-ms-input-placeholder { /* Internet Explorer 10-11 */
+    color: #ccc;
+}
+#grade .form-group .form-control::-ms-input-placeholder { /* Microsoft Edge */
+    color: #ccc;
+}
+
+
+.obs .collapse, .obs .collapsing {
+    height: 85px;
+}
+.obs .collapse {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+.obs .collapse.show .teste, .obs .collapsing .teste{
+    display: none;
+}
+.obs .collapse.show {
+    height: auto;
+}
+.obs a.collapsed:after {
+    content: '+ Informações';
+}
+.obs a:not(.collapsed):after {
+    content: '- Informações';
+}
+.obs a {
+    font-size: 0.8rem;
+}
+.card-body {
+    padding: 0.25rem !important;
+}

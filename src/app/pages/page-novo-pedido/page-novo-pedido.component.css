@@ -1,0 +1,39 @@
+.card label {
+    font-size: 0.8rem;
+}
+.error {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: red;
+}
+.card label {
+    margin-bottom: 1px !important;
+}
+.badge.badge-primary {
+    padding: 6px 8px;
+    margin-right: 5px;
+}
+.badge.badge-primary .descr {
+    padding-right: 5px;
+}
+.badge.badge-primary .badge-light {
+    font-size: 10px;
+    cursor: pointer;
+}
+/*.badge.badge-primary {
+    font-size: inherit; 
+    font-weight: unset;
+    padding: 5px 10px;
+    margin-right: 4px;
+    margin-top: 4px;
+}
+.badge.badge-primary a {
+    color: #fff;
+}
+.badge.badge-primary a:hover {
+    color: #fff !important;
+}
+.badge.badge-primary button {
+    padding:3px 6px;
+    margin-left: 4px;
+}*/

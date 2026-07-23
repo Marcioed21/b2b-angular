@@ -1,0 +1,507 @@
+<div class="container mt-4 mb-5">
+    <div class="row">
+        <div class="col-6">
+            <h4>Finalizar pedido</h4>
+            <p class="pl-1 mb-4">Verifique os dados para finalizar!</p>
+        </div>
+        <div *ngIf="pedido && pedido.itens.length" class="col-6 text-right">
+            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                <label (click)="toRoute(1)" [class.active]="modo==1" class="btn btn-primary">
+                    <input type="radio" name="options" id="option1" autocomplete="off"><i class="icofont-list"></i>
+                </label>
+                <label (click)="toRoute(2)" [class.active]="modo==2" class="btn btn-primary">
+                    <input type="radio" name="options" id="option3" autocomplete="off"><i
+                        class="icofont-listing-number"></i>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!pedido" class="col-lg-6 offset-lg-3 text-center">
+        <h5>Selecione um Pedido!</h5>
+        <img src="assets/empty.png" class="img-fluid">
+    </div>
+    <div *ngIf="pedido" class="col-lg-12">
+        <div class="row mt-2 mb-2">
+            <div class="col-sm-1">
+                <label>Código</label><br> {{pedido.id}}
+            </div>
+            <div class="col-sm-5">
+                <label><input type="checkbox" value="true" [(ngModel)]="pedidoClienteSelected.todos"
+                        (change)="changePedidoClienteSelectedTodos()" /> {{SITE.labelCliente}}</label><br>
+                <div *ngFor="let pc of pedido.clientes">
+                    <label style="font-size: inherit;">
+                        <input type="checkbox" value="true" [(ngModel)]="pedidoClienteSelected[pc.cliente.id]"
+                            (change)="changePedidoClienteSelected()" /> {{pc.cliente[SITE.identificacaoCliente]}} -
+                        {{pc.cliente.nome}}
+                    </label>
+                    <a *ngIf="pedido.tipo.aprovacaoCliente" (click)="getLinkAprovaCliente(pc.id)" style="cursor: pointer;">
+                        <span *ngIf="pc.aprovado; else elseBlockAprvCli" style="color:green">&nbsp;
+                            <b><u>APROVADO</u></b></span>
+                        <ng-template #elseBlockAprvCli><span style="color:orange">&nbsp; <b><u>AGUARDANDO</u></b></span>
+                        </ng-template>
+                    </a>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <label>{{SITE.labelFilial}}</label><br>
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-10 p-0">
+                            <select class="form-control form-control-sm" [(ngModel)]="pedido.filial.id" [ngModelOptions]="{standalone: true}">
+                                <option *ngFor="let f of filiais" value="{{f.id}}">{{f.codigo}} - {{f.descricao}}
+                                </option>
+                            </select>
+                        </div>
+                        <div *ngIf="filiais.length > 1 && !pedido.salvoCheckout" class="col-2 pl-1">
+                            <button (click)="savePedidoFilial()" class="btn btn-primary btn-sm"><i
+                                    class="icofont-ui-edit"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <label>Tabela</label><br> {{pedido.tabela.codigo}} - {{pedido.tabela.descricao}}
+            </div>
+        </div>
+        <div class="row mt-2 mb-2">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-5"></div>
+            <div class="col-sm-3">
+                <label>{{SITE.labelPedidoTipo}}</label><br>
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-10 p-0">
+                            <select class="form-control form-control-sm" [(ngModel)]="pedido.tipo.id" [ngModelOptions]="{standalone: true}">
+                                <option *ngFor="let t of pedidoTiposUsuario" value="{{t.id}}">{{t.tipo}} -
+                                    {{t.descricao}}</option>
+                            </select>
+                        </div>
+                        <div *ngIf="pedidoTiposUsuario.length > 1" class="col-2 pl-1">
+                            <button (click)="savePedidoTipo()" class="btn btn-primary btn-sm"><i
+                                    class="icofont-ui-edit"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="!pedidoItens.length" class="row">
+            <div class="col-lg-6 offset-lg-3 text-center">
+                <img src="assets/empty.png" style="height:230px;" class="img-fluid">
+                <h4>Selecione alguns produtos!</h4>
+            </div>
+        </div>
+        <div *ngIf="pedidoItens.length">
+            <div class="table-responsive">
+                <table *ngIf="modo == 1" class="table table-hover table-condensed table-striped table-sm table-responsive-xs">
+                    <thead class="table-head">
+                        <tr>
+                            <th></th>
+                            <th><label>Produto</label></th>
+                            <th *ngIf="pedido.tipo.validaEstoque"><label>Estoque</label></th>
+                            <th><label>Quant.</label></th>
+                            <th><label>R$ Preço</label></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of pedidoItens">
+                            <td>
+                                <div *ngIf="mapProdutos">
+                                    <div *ngIf="mapProdutos[item.produto]">
+                                        <a *ngIf="mapProdutos[item.produto].imagens.length; else elseBlockImg" href="javascript:void(0);" routerLink="/produto/{{item.produto}}"><img src="{{API_IMAGENS}}produtos/{{mapProdutos[item.produto].imagens[0].nome}}" class="img-fluid" style="max-width: 50px;"></a>
+                                        <ng-template #elseBlockImg><img src="assets/no-product-image.jpg" class="img-fluid" style="max-width: 50px;"></ng-template>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{item.produtoReferencia}} - {{item.produtoDescricao}}</td>
+                            <td *ngIf="pedido.tipo.validaEstoque">
+                                <div *ngIf="mapProdutos && mapProdutos[item.produto]">
+                                    <simple-html [html]="checkErrorEstoque(item.produto)"></simple-html>
+                                </div>
+                            </td>
+                            <td>{{item.quantidade}}</td>
+                            <td>{{item.total | currency:'BRL':''}}</td>
+                            <td class="text-center align-middle">
+                                <button routerLink="/produto/{{item.produto}}" *ngIf="!pedido.salvoCheckout" title="Editar" class="btn btn-outline-primary"><i
+                                        class="icofont-ui-edit"></i></button>
+                            </td>
+                            <td class="text-center align-middle">
+                                <button (click)="confirmDel(item.produto)" data-toggle="modal" data-target="#confirmDelModal" title="Excluir" class="btn btn-outline-primary"><i class="icofont-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td *ngIf="pedido.tipo.validaEstoque"></td>
+                            <td><b>{{pedidoItensQuantSum}}</b></td>
+                            <td><b>{{pedidoItensPrecoSum | currency:'BRL':''}}</b></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table *ngIf="modo == 2" class="table table-hover table-condensed table-striped table-sm table-responsive-xs">
+                    <thead class="table-head">
+                        <tr>
+                            <th></th>
+                            <th><label>Produto</label></th>
+                            <th><label>Cor</label></th>
+                            <th><label>Estampa</label></th>
+                            <th><label>Tamanho</label></th>
+                            <th><label *ngIf="this.SITE.mostraEstoqueDigitacao">Estoque</label></th>
+                            <th><label>Quant.</label></th>
+                            <th><label>R$ Preço</label></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of pedidoItens">
+                            <td>
+                                <a *ngIf="item.imagemProduto; else elseBlockImg" href="javascript:void(0);" routerLink="/produto/{{item.produto}}"><img src="{{API_IMAGENS}}produtos/{{item.imagemProduto}}" class="img-fluid" style="max-width: 50px;"></a>
+                                <ng-template #elseBlockImg><img src="assets/no-product-image.jpg" class="img-fluid" style="max-width: 50px;"></ng-template>
+                            </td>
+                            <td>{{item.produtoReferencia}} - {{item.produtoDescricao}}</td>
+                            <td>{{item.corDescricao}}</td>
+                            <td>{{item.estampaDescricao}}</td>
+                            <td>{{item.tamanho}}</td>
+                            <td>
+                                <div *ngIf="mapProdutos && mapProdutos[item.produto] && this.SITE.mostraEstoqueDigitacao">
+                                    <simple-html [html]="checkErrorEstoque2(item.produto, item.cor, item.estampa, item.tamanho, item.quantidade)">
+                                    </simple-html>
+                                </div>
+                            </td>
+                            <td>{{item.quantidade}}</td>
+                            <td>{{item.total | currency:'BRL':''}}</td>
+                            <td class="text-center align-middle">
+                                <button routerLink="/produto/{{item.produto}}" *ngIf="!pedido.salvoCheckout" title="Editar" class="btn btn-outline-primary"><i
+                                        class="icofont-ui-edit"></i></button>
+                            </td>
+                            <td class="text-center align-middle">
+                                <button (click)="confirmDelModo2(item.id)" data-toggle="modal" data-target="#confirmDelModalModo2" title="Excluir" class="btn btn-outline-primary"><i class="icofont-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td><b>{{pedidoItensQuantSum}}</b></td>
+                            <td><b>{{pedidoItensPrecoSum | currency:'BRL':''}}</b></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <form *ngIf="!fatalError" (ngSubmit)="onSubmit()" [formGroup]="form">
+                <div class="col-lg-12">
+                    <div *ngIf="error" class="alert alert-primary" role="alert">
+                        {{errorMsg}}
+                    </div>
+                    <div *ngIf="worningMessage" class="alert alert-primary" role="alert">
+                        {{worningMessage}}
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 pl-0">
+                            <div class="form-group">
+                                <label>Forma de pagamento</label>
+                                <select id="formaPagamento" formControlName="formaPagamento" (change)="changeFormaPagamento()" class="form-control">
+                                    <option value="">...</option>
+                                    <option *ngFor="let t of formaPagamento" value="{{t.id}}">{{t.codigo}} -
+                                        {{t.descricao}}</option>
+                                </select>
+                                <div *ngIf="error && form.get('formaPagamento').invalid" class="error">Verifique este campo!
+                                </div>
+                            </div>
+                            <div *ngIf="uploadFile > 0" class="mb-3">
+                                <label>Arquivo(s)</label><br>
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        <label class="btn btn-secondary btn-sm float-right" for="my-file-selector">
+                                            <input id="my-file-selector" (change)="onSelectedFile($event)" type="file"
+                                                class="d-none">
+                                            <i class="icofont-upload-alt"></i> Selecione
+                                        </label>
+                                    </li>
+                                    <li *ngFor="let f of files; let i = index;" class="list-group-item list-group-item-action">
+                                        <div (click)="onRemoveFile(i)" class="float-right" style="cursor:pointer; color:#888;">X</div>
+                                        {{f.name}}
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="form-group">
+                                <label>Observações</label>
+                                <textarea formControlName="observacao" name="observacao" rows="8" class="form-control"></textarea>
+                            </div>
+                            <div *ngIf="pedido.tipo.obsNotaFiscal" class="form-group">
+                                <label>Observações Nota Fiscal</label>
+                                <textarea formControlName="observacaoNota" name="observacaoNota" rows="5" class="form-control"></textarea>
+                            </div>
+                        </div>
+                        <div *ngIf="clienteIdErp || tipoFrete" class="col-lg-6">
+
+                            <table *ngIf="clienteIdErp" class="table table-hover table-condensed mb-0">
+                                <thead>
+                                    <tr>
+                                        <td class="p-1" colspan="2">
+                                            Confirme o endereço<br>
+                                            <div *ngIf="pedido.clientes.length > 1" class="mb-3">
+                                                <span *ngFor="let c of pedido.clientes" class="badge badge-primary mr-2" tooltip="{{c.cliente['cliente' + SITE.identificacaoCliente]}}" style="cursor: pointer;" placement="bottom">
+                                                    <span (click)="selecionaCliente(c.cliente)"
+                                                        class="descr">{{c.cliente[SITE.identificacaoCliente]}}</span>
+                                                </span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 40px;">
+                                            <input type="radio" [disabled]="pedido.salvoCheckout" (click)="calculaFrete(selectedCliente.cep);" value="{{selectedCliente.idEnderecoErp}}" [(ngModel)]="clienteIdErp[selectedCliente.id]" [ngModelOptions]="{standalone: true}">
+                                        </td>
+                                        <td>
+                                            <h6>{{selectedCliente.endereco}} {{selectedCliente.numero}}</h6>
+                                            {{selectedCliente.cidade.uf}} - {{selectedCliente.cidade.nome}} ({{selectedCliente.cep}}), {{selectedCliente.bairro}}
+                                        </td>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="selectedCliente.enderecos.length > 0">
+                                    <tr *ngFor="let a of selectedCliente.enderecos">
+                                        <td style="width: 40px;">
+                                            <input type="radio" [disabled]="pedido.salvoCheckout" (click)="calculaFrete(a.cep);" value="{{a.idEnderecoErp}}" [(ngModel)]="clienteIdErp[selectedCliente.id]" [ngModelOptions]="{standalone: true}">
+                                        </td>
+                                        <td>
+                                            <h6>{{a.endereco}} {{a.numero}}</h6>
+                                            {{a.cidade.uf}} - {{a.cidade.nome}} ({{a.cep}}), {{a.bairro}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div *ngIf="tipoFrete == 1">
+                                <div class="row">
+                                    <div class="col-lg-6 pl-0">
+                                        <div class="form-group">
+                                            <label>CEP</label>
+                                            <input type="text" [formControl]="form.controls['freteCepDestino']" mask="00000-000" class="form-control" />
+                                            <div *ngIf="error && form.get('freteCepDestino').invalid" class="error">
+                                                Verifique este campo!</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 pr-0">
+                                        <div *ngIf="pedido.tipo.modalidadeFreteCF" class="form-group">
+                                            <label>Modalidade frete</label><br>
+                                            <label><input type="radio" value="0" formControlName="freteModalidade"
+                                                    (click)="onFreteModalidade('0')" /> CIF</label> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            <label><input type="radio" value="1" formControlName="freteModalidade"
+                                                    (click)="onFreteModalidade('1')" /> FOB</label><br>
+                                            <div *ngIf="error && form.get('freteModalidade').invalid" class="error">
+                                                Verifique este campo!</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6 pl-0">
+                                        <div class="form-group">
+                                            <label>R$ Valor Frete</label>
+                                            <input type="text" formControlName="freteValor" class="form-control" (blur)="maskMoneyBlur()" (keyup)="maskMoney($event)" />
+                                            <div *ngIf="error && form.get('freteValor').invalid" class="error">Verifique este campo!</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="tipoFrete == 2">
+                                <div *ngIf="!freteShow">
+                                    <label>&nbsp;</label>
+                                    <div class="alert alert-info" role="alert">
+                                        Informe uma forma de pagamento.
+                                    </div>
+                                </div>
+                                <div *ngIf="freteShow">
+                                    <div class="row">
+                                        <div class="col-lg-6 pl-0">
+                                            <div class="form-group">
+                                                <label>CEP</label>
+                                                <div class="input-group">
+                                                    <input type="text" mask="00000-000" [readonly]="!pedido.tipo.permiteDigitacaoCep" [formControl]="form.controls['freteCepDestino']" class="form-control" />
+                                                    <div class="input-group-append">
+                                                        <button type="button" (click)="calculaFrete(this.form.controls.freteCepDestino.value)" class="btn btn-secondary">Calcular</button>
+                                                    </div>
+                                                </div>
+                                                <div *ngIf="error && form.get('freteCepDestino').invalid" class="error">
+                                                    Verifique este campo!</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 pr-0">
+                                            <div *ngIf="pedido.tipo.modalidadeFreteCF" class="form-group">
+                                                <label>Modalidade frete</label><br>
+                                                <label *ngIf="cifPermited"><input type="radio" value="0"
+                                                        formControlName="freteModalidade" [checked]="!fobPermited"
+                                                        (click)="onFreteModalidade('0')" /> CIF</label> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                <label *ngIf="fobPermited"><input type="radio" value="1"
+                                                        formControlName="freteModalidade" [checked]="!cifPermited"
+                                                        (click)="onFreteModalidade('1')" /> FOB</label><br>
+                                                <div *ngIf="error && form.get('freteModalidade').invalid" class="error">
+                                                    Verifique este campo!</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Frete</label>
+                                        <div *ngIf="!freteSalvoDescr" class="float-right" style="color: #888;">
+                                            <small>Selecione uma opção</small>
+                                        </div>
+                                        <div *ngIf="fretes.length == 0" class="alert alert-info" role="alert">
+                                            <div *ngIf="freteSalvoDescr; else elseBlockFreteSalvoDescr">
+                                                {{freteSalvoDescr}}</div>
+                                            <ng-template #elseBlockFreteSalvoDescr>
+                                                <div *ngIf="errorFrete">
+                                                    Frete não poderá ser calculado!
+                                                </div>
+                                                <div *ngIf="!errorFrete">
+                                                    Informe o CEP acima e realize o cálculo.
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                        <ul class="list-group" style="cursor: pointer;">
+                                            <li *ngFor="let f of fretes" class="list-group-item list-group-item-action" (click)="onFrete(f.id)">
+                                                <div *ngIf="f.error; else elseBlockFrete">
+                                                    <span style="padding: 30px;">{{ f.message | json }}</span><br>
+                                                    <span style="padding: 30px;">{{f.label}}</span>
+                                                </div>
+                                                <ng-template #elseBlockFrete>
+                                                    <input type="radio" value="{{f.id}}" formControlName="freteId" style="width: 25px;" />
+                                                    <div class="float-right" style="color: #888; font-size: 0.8rem;">
+                                                        {{f.labelPrazo}}
+                                                    </div>
+                                                    <span *ngIf="f.valor; else elseBlockFreteValor">
+                                                        <span class="money" style="padding: 5px;">{{ f.valor |
+                                                            currency:'BRL' }}<br></span>
+                                                    <span style="padding-left: 30px;">{{f.label}}</span>
+                                                    </span>
+                                                    <ng-template #elseBlockFreteValor>
+                                                        <span style="padding-left: 6px;">{{f.label}}</span>
+                                                    </ng-template>
+                                                </ng-template>
+                                            </li>
+                                        </ul>
+                                        <div *ngIf="error && form.get('freteId').invalid" class="error">Verifique este campo freteId!</div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6 pl-0">
+                                            <div class="form-group">
+                                                <label>Nome</label>
+                                                <input type="text" formControlName="freteNome" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 pr-0">
+                                            <div class="form-group">
+                                                <label>Sobrenome</label>
+                                                <input type="text" formControlName="freteSobrenome" class="form-control" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-3 mt-3 mb-3 pl-0">
+                            <div *ngIf="SITE.mostraImpostoDetalhado" class="row mb-1">
+                                <div class="col-8 text-right">
+                                    Subtotal:
+                                </div>
+                                <div class="col-4">
+                                    <span>{{ subTotal | currency:'BRL' }}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="acrescimoTotal" class="row mb-1" style="color: red;">
+                                <div class="col-8 text-right">
+                                    + Acréscimos:
+                                </div>
+                                <div class="col-4">
+                                    <span>{{ acrescimoTotal | currency:'BRL' }}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="descontoTotal" class="row mb-1" style="color: blue;">
+                                <div class="col-8 text-right">
+                                    - Descontos:
+                                </div>
+                                <div class="col-4">
+                                    <span>{{ descontoTotal | currency:'BRL' }}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="SITE.mostraImpostoDetalhado" class="div-checkout-imposto">
+                                <div *ngIf="impostosTotal" class="row mb-1" style="color: red;">
+                                    <div class="col-8 text-right">
+                                        + Impostos:
+                                    </div>
+                                </div>
+                                <div *ngFor="let imposto of impostos" class="row" style="color: red;">
+                                    <div *ngIf="imposto.valor" class="col-8 text-right">
+                                        <span>{{imposto.tipo + ": "}}</span>
+                                    </div>
+                                    <div *ngIf="imposto.valor" class="col-4">
+                                        <span>{{ imposto.valor | currency:'BRL' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="showFreteSum" class="row mb-1" style="color: red;">
+                                <div class="col-8 text-right">
+                                    + Frete:
+                                </div>
+                                <div *ngIf="tipoFrete == 1 && (form.controls.freteModalidade == undefined || form.controls.freteModalidade && form.controls.freteModalidade.value == '1')" class="col-4">
+                                    <span>{{ form.controls.freteValor.value }}</span>
+                                </div>
+                                <div *ngIf="tipoFrete == 2 && (form.controls.freteModalidade == undefined || form.controls.freteModalidade && form.controls.freteModalidade.value == '1')" class="col-4">
+                                    <span>{{ form.controls.freteValor.value | currency:'B25RL' }}</span>
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-8 text-right">
+                                    <span style="font-size:1rem; font-weight:bold;">Valor total:</span>
+                                </div>
+                                <div class="col-4">
+                                    <span class="money2">{{ valorTotal | currency:'BRL' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button *ngIf="!pedido.salvoCheckout" class="btn btn-primary btn-lg float-right" style="font-size: 1.2rem !important;"><i class="icofont-check-circled"></i>
+                            Finalizar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <input type="text" id="inputLinkAprovaCliente" style="opacity: 0;">
+</div>
+<div class="modal fade" id="confirmDelModalModo2" tabindex="-1" role="dialog" aria-labelledby="confirmDelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirma exclusão?</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-footer">
+                <button (click)="removeItemModo2()" type="button" data-dismiss="modal" class="btn btn-outline-primary">Ok</button>
+                <button type="button" data-dismiss="modal" class="btn btn-primary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="confirmDelModal" tabindex="-1" role="dialog" aria-labelledby="confirmDelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Deseja realmente excluir?</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-footer">
+                <button (click)="removeItem()" type="button" data-dismiss="modal" class="btn btn-outline-primary">Ok</button>
+                <button type="button" data-dismiss="modal" class="btn btn-primary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

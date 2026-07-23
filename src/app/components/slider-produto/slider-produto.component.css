@@ -1,0 +1,29 @@
+.descr {
+    font-size: 0.9rem;
+}
+.ref {
+    font-size: 0.8rem;
+    color: silver;
+}
+.imgslider {
+    margin:0 15px;
+}
+.imgslider .imgProduto {
+    height: 260px;
+}
+.imgslider .imgProduto img {
+    max-height: 260px;
+}
+.imgslider .imgProduto div {
+    display: flex;
+    height: 100%;
+}
+.imgslider .imgProduto div img {
+    margin: auto;
+    text-align: center; 
+}
+h5 {
+    padding-top: 4px;
+    margin-bottom: 4px;
+    font-size: 1rem;
+}

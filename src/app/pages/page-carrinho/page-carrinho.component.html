@@ -1,0 +1,227 @@
+<div class="container mt-4 mb-5">
+    <div class="row">
+        <div class="col-6">
+            <h4>Carrinho</h4>
+        </div>
+        <div *ngIf="SITE.carrinhoCodigoBarras" class="col-6 text-right">
+            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                <label (click)="toRoute(1)" [class.active]="modo==1" class="btn btn-primary">
+                  <input type="radio" name="options" id="option1" autocomplete="off"><i class="icofont-list"></i>
+                </label>
+                <label (click)="toRoute(2)" [class.active]="modo==2" class="btn btn-primary">
+                  <input type="radio" name="options" id="option3" autocomplete="off"><i class="icofont-barcode"></i>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="modo == 2" class="row modo2">
+        <div *ngIf="!pedido" class="col-lg-6 offset-lg-3 text-center">
+            <h5>Selecione um Pedido!</h5>
+            <img src="assets/empty-cart.png" class="img-fluid">
+        </div>
+        <div *ngIf="pedido" class="col-12 pl-1 pr-1 pt-2">
+            <!--<button *ngIf="tipoUsuario=='GESTOR'" (click)="test01();">teste 200 barras 1/2 segundo</button>-->
+            <button routerLink="/checkout" class="btn btn-sm btn-primary"><i class="icofont-check-circled"></i> Finalizar pedido</button>
+            <div class="row mt-2 mb-2">
+                <div class="col-sm-12 pl-0 pr-0">
+                    <label>{{SITE.labelCliente}}</label><br>
+                    <div *ngFor="let pc of pedido.clientes">
+                        <span>{{pc.cliente[SITE.identificacaoCliente]}} - {{pc.cliente.nome}}</span>
+                    </div>
+                </div>
+                <div class="col-4 pl-0">
+                    <label>Código</label><br>
+                    <span>{{pedido.id}}</span>
+                </div>
+                <div class="col-4 pl-0">
+                    <label>Itens</label><br>
+                    <span>{{pedido.quantidade}}</span>
+                </div>
+                <div class="col-4 pr-0">
+                    <label>Valor Total</label><br>
+                    <span class="money2">{{pedido.total | currency:'BRL':''}}</span>
+                </div>
+            </div>
+            <form (ngSubmit)="onSubmit()" [formGroup]="form">
+                <div class="input-group mb-3">
+                    <input id="codigoBarras" formControlName="codigoBarras" type="text" style="font-size:1.6rem !important;" class="form-control" autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-primary" type="submit">Ir</button>
+                    </div>
+                </div>
+            </form>
+            <div class="table-responsive">
+                <table class="table table-condensed table-sm table-responsive-xs">
+                    <tbody *ngFor="let i of pedido.itens">
+                        <tr>
+                            <td colspan="5">
+                                <hr>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="5"><b class="pt-1 pb-1">{{i.codigoBarras}}</b></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img *ngIf="i.imagem; else elseBlockImg" src="{{API_IMAGENS}}produtos/{{i.imagem}}" class="img-fluid" style="max-width: 50px;">
+                                <ng-template #elseBlockImg><img src="assets/no-product-image.jpg" class="img-fluid" style="max-width: 50px;"></ng-template>
+                            </td>
+                            <td class="align-middle">{{i.produtoDescricao | slice:0:50}}</td>
+                            <td class="align-middle">{{i.quantidade}}&nbsp;x</td>
+                            <td class="align-middle">{{i.total | currency:'BRL':''}}</td>
+                            <td class="text-center align-middle">
+                                <button (click)="confirmDelModo2(i.id)" data-toggle="modal" data-target="#confirmDelModalModo2" title="Excluir" class="btn btn-outline-primary"><i class="icofont-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="modo == 1" class="row">
+        <div *ngIf="!pedido" class="col-lg-6 offset-lg-3 text-center">
+            <h5>Selecione um Pedido!</h5>
+            <img src="assets/empty-cart.png" class="img-fluid">
+        </div>
+        <div *ngIf="pedido" class="col-lg-12">
+            <div class="row mt-2 mb-2">
+                <div class="col-sm-1">
+                    <label>Código</label><br> {{pedido.id}}
+                </div>
+                <div class="col-sm-5">
+                    <label><input type="checkbox" value="true" [(ngModel)]="pedidoClienteSelected.todos" (change)="changePedidoClienteSelectedTodos()"/> {{SITE.labelCliente}}</label><br>
+                    <div *ngFor="let pc of pedido.clientes">
+                        <label style="font-size: inherit;">
+                            <input type="checkbox" value="true" [(ngModel)]="pedidoClienteSelected[pc.cliente.id]" (change)="changePedidoClienteSelected()"/> {{pc.cliente[SITE.identificacaoCliente]}} - {{pc.cliente.nome}}
+                        </label>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{SITE.labelFilial}}</label><br> {{pedido.filial.codigo}} - {{pedido.filial.descricao}}
+                </div>
+                <div class="col-sm-3">
+                    <label>Tabela</label><br> {{pedido.tabela.codigo}} - {{pedido.tabela.descricao}}
+                </div>
+            </div>
+            <div class="row mt-2 mb-2">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-5"></div>
+                <div class="col-sm-6">
+                    <label>{{SITE.labelPedidoTipo}}</label><br> {{pedido.tipo.tipo}} - {{pedido.tipo.descricao}}
+                </div>
+            </div>
+            <div *ngIf="!pedido.itens.length" class="col-lg-6 offset-lg-3 text-center">
+                <img src="assets/empty-cart.png" style="height:230px;" class="img-fluid">
+                <h4>Carrinho vazio!</h4>
+            </div>
+            <div *ngIf="pedidoItens.length">
+                <div class="table-responsive">
+                    <table class="table table-hover table-condensed table-striped table-sm table-responsive-xs">
+                        <thead class="table-head">
+                            <tr>
+                                <th></th>
+                                <th><label>Produto</label></th>
+                                <th><label>Quant.</label></th>
+                                <th><label>R$ Preço</label></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of pedidoItens">
+                                <td>
+                                    <a href="javascript:void(0);" routerLink="/produto/{{item.produto}}">
+                                        <img *ngIf="item.imagemProduto; else elseBlockImg" src="{{API_IMAGENS}}produtos/{{item.imagemProduto}}" class="img-fluid" style="max-width: 50px;">
+                                        <ng-template #elseBlockImg><img src="assets/no-product-image.jpg" class="img-fluid" style="max-width: 50px;"></ng-template>
+                                    </a>
+                                </td>
+                                <td>{{item.produtoReferencia}} - {{item.produtoDescricao}}</td>
+                                <td>{{item.quantidade}}</td>
+                                <td>{{item.total | currency:'BRL':''}}</td>
+                                <td class="text-center align-middle">
+                                    <button routerLink="/produto/{{item.produto}}" *ngIf="!pedido.salvoCheckout" title="Editar" class="btn btn-outline-primary"><i class="icofont-ui-edit"></i></button>
+                                </td>
+                                <td class="text-center align-middle">
+                                    <button (click)="confirmDel(item.produto)" *ngIf="!pedido.salvoCheckout" data-toggle="modal" data-target="#confirmDelModal" title="Excluir" class="btn btn-outline-primary"><i class="icofont-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td><b>{{pedidoItensQuantSum}}</b></td>
+                                <td><b>{{pedidoItensPrecoSum | currency:'BRL':''}}</b></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 mt-3 mb-3">
+
+                    </div>
+                    <div class="col-lg-6 mt-3 mb-3">
+                        <div class="row mb-1">
+                            <div class="col-8 text-right" *ngIf="this.SITE.mostraImpostoDetalhado">
+                                Subtotal:
+                            </div>
+                            <div class="col-4">
+                                <span>{{ pedido.subtotal | currency:'BRL' }}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="pedido.impostos && this.SITE.mostraImpostoDetalhado" class="row mb-1">
+                            <div class="col-8 text-right">
+                                + Impostos:
+                            </div>
+                            <div class="col-4">
+                                <span style="color: red;">{{ pedido.impostos | currency:'BRL' }}</span>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-8 text-right">
+                                <span style="font-size:1rem; font-weight:bold;">Valor total:</span>
+                            </div>
+                            <div class="col-4">
+                                <span class="money2">{{ pedido.total | currency:'BRL' }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <button routerLink="/catalogo" class="btn btn-lg btn-primary float-left">Continuar comprando</button>
+                    <button routerLink="/checkout" class="btn btn-lg btn-primary float-right"><i class="icofont-check-circled"></i> Finalizar pedido</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="confirmDelModalModo2" tabindex="-1" role="dialog" aria-labelledby="confirmDelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirma exclusão?</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-footer">
+                <button (click)="removeItemModo2()" type="button" data-dismiss="modal" class="btn btn-outline-primary">Ok</button>
+                <button type="button" data-dismiss="modal" class="btn btn-primary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="confirmDelModal" tabindex="-1" role="dialog" aria-labelledby="confirmDelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Deseja realmente excluir?</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-footer">
+                <button (click)="removeItem()" type="button" data-dismiss="modal" class="btn btn-outline-primary">Ok</button>
+                <button type="button" data-dismiss="modal" class="btn btn-primary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

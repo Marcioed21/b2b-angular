@@ -1,0 +1,13 @@
+{
+    "NAME": "grupoecoa",
+    "API": "https://rest.grupoecoa.com/",
+    "API_IMAGENS": "https://b2b.grupoecoa.com/images/",
+    "API_BRANCH": "kK4UEMVLpZ769NrnyTcqCdYuRwhvUwrQRkAmH7WG-souoikos",
+    "registroLogin": true,
+    "APIKEY_FRETE": "PsEgpNaugljIiJCcsYTSihBmRTOHwdykNDLZdYqlMIqaalUVBZ",
+    "footer": {
+        "socialMedia": {
+            "position": "wide"
+        }
+    }
+}~

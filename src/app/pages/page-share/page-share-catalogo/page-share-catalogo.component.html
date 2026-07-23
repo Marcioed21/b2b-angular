@@ -1,0 +1,74 @@
+<div class="container mt-1 mb-5">
+    <div *ngIf="totalElements > 0" class="row">
+        <div class="col-md-12">
+
+            <h4 class="pt-4">Catálogo Compartilhado</h4>
+            
+            <div>
+
+                <div *ngIf="!productService.loading && totalElements === 0" class="row">
+                    <div class="col-lg-6 offset-lg-3 text-center">
+                        <img src="assets/empty.png" class="img-fluid">
+                        <h4>Nenhum produto encontrado!</h4>
+                    </div>
+                </div>
+
+                <div *ngIf="totalElements > 0" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="info1">
+                        {{totalElements > 1 ? totalElements + ' produtos' : totalElements + ' produto'}}
+                    </div>
+                    <table>
+                        <tr>
+                            <td class="align-middle">
+                                <span class="info1">Ordenar&nbsp;por:&nbsp;</span>
+                            </td>
+                            <td>
+                                <div class="form-group mb-0">
+                                    <select (change)="onSortChange($event)" [(ngModel)]="productService.selectedOrder" class="form-control form-control-sm">
+                                        <option value="1">Recentes</option>
+                                        <option value="2">A - Z</option>
+                                        <option value="3">Z - A</option>
+                                        <option value="4">Maior preço</option>
+                                        <option value="5">Menor preço</option>
+                                    </select>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="row mt-2 gcc-produtos">
+                    <div *ngFor="let p of products" class="col-lg-2 col-md-3 col-sm-4 col-6 produto" [class.indisponivel]="!p.estoque">
+                        <a routerLink="/s/{{hash}}/catalogo/produto/{{p.id}}">
+                            <div class="produto-img">
+                                <img *ngIf="p.imagem; else elseBlockImg" src="{{API_IMAGENS}}produtos/{{p.imagem}}" class="img-fluid">
+                                <ng-template #elseBlockImg><img src="assets/no-product-image.jpg" class="img-fluid"/></ng-template>
+                            </div>
+                        </a>
+                        <div class="mt-1 descr">{{ (p.descricao.length > 36) ? (p.descricao | slice:0:36) + '...' : (p.descricao) }}</div>
+                        <div class="float-left">
+                            <div class="ref"><span *ngIf="!p.estoque" class="badge badge-secondary" style="font-size: 0.8rem;">Indisponível</span> Ref.: {{p.referencia}}</div>
+                            <div *ngIf="mostraPreco">
+                                <div *ngIf="p.precoPromocional; else elseBlockPreco">
+                                    <span class="moneyOff">R${{p.preco|currency:'BRL':''}}</span>
+                                    <span class="money1 ml-1">R${{p.precoPromocional|currency:'BRL':''}}</span>
+                                </div>
+                                <ng-template #elseBlockPreco>
+                                    <div *ngIf="p.preco">
+                                        <span class="money">R${{p.preco|currency:'BRL':''}}</span>
+                                    </div>
+                                </ng-template>        
+                            </div>
+                        </div>
+                        <div *ngIf="mostraPreco" class="float-right mt-2">
+                            <div *ngIf="p.precosugerido"><span class="badge badge-primary">Preço Sugerido<br>R${{p.precosugerido|currency:'BRL':''}}</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div id="catalogo-footer" class="text-right pt-2 pr-2">
+                {{totalElements > 1 ? totalElements + ' produtos' : totalElements + ' produto'}}<br><br>
+            </div>
+        </div>
+    </div>
+</div>

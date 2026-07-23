@@ -1,0 +1,56 @@
+#gcc-footer h3 {
+    font-weight: bold !important;
+}
+
+#login-gcc .img-fluid {
+    margin: 10px 0;
+}
+
+.custom-description--wrapper .custom-description-title {
+    font-weight: 700;
+    font-size: 18px;
+    display: block;
+    margin-top: 30px;
+}
+
+.custom-description--wrapper .custom-description-text {
+    font-size: 14px;
+    letter-spacing: .05em;
+    line-height: 20px;
+    text-align: justify;
+    text-indent: 30px;
+}
+
+.custom-description--wrapper .custom-description-list {
+    list-style: none;
+    padding: 0 0 0 30px;
+    margin: 0;
+}
+
+.custom-description--wrapper .custom-description-list li.custom-description-custom-marker:before {
+    content: '';
+    background-image: url(https://lojaregenerativa.agilb2b.com.br/repositorio-files-get?file=0-lba-web-sprite.png);
+    background-position: -190px -167px;
+    width: 21px;
+    height: 9px;
+}
+
+.custom-description--wrapper .custom-description-list li:before {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.obsproduto2 {
+    color: #5B4631 !important;
+}
+
+.obsproduto2 br {
+    display: none;
+}
+
+#select-tipo-pessoa-cadastro-cliente {
+    user-select: none;
+    background: #ccc;
+    pointer-events: none;
+}

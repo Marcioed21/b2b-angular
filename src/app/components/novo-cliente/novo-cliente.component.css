@@ -1,0 +1,15 @@
+.form-group label,
+.form-group .form-control {
+    font-size: 0.8rem;
+}
+
+.form-group {
+    margin-bottom: 0.8rem;
+    margin-bottom: 0.1rem;
+}
+
+.error {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: red;
+}

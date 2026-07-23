@@ -1,0 +1,36 @@
+export interface OrderItem {
+	cor: number;
+	corDescricao?: string;
+	estampa: number;
+	tamanho: string;
+	cliente: number;
+	produto: number;
+	produtoReferencia: string;
+	produtoDescricao: string;
+	produtoPeso?: number;
+	produtoLargura?: number;
+	produtoAltura?: number;
+	produtoComprimento?: number;
+	quantidade: number;
+	preco: number;
+	acrescimo: number;
+	acrescimoPercent: number;
+	desconto: number;
+	descontoPercent: number;
+	total: number;
+	imp_estado: string;
+	imp_ipi: number;
+	imp_alicms: number;
+	imp_alicmsorigem: number;
+	imp_substicms: number;
+	imp_alfcpst: number;
+	imp_baseipi: number;
+	imp_basesubst: number;
+	imp_basefcpst: number;
+	imp_valoripi: number;
+	imp_valorsubst: number;
+	imp_valorfcpst: number;
+	imp_valorimposto: number;
+	codigoBarras?: string;
+	imagemProduto?: string;
+}

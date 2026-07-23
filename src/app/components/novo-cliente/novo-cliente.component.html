@@ -1,0 +1,190 @@
+<div *ngIf="error" class="alert alert-warning" role="alert">
+    {{errorMsg}}
+</div>
+<form (ngSubmit)="onSubmit()" [formGroup]="form" autocomplete="off">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group" style="margin-bottom: 24px;">
+                <label>Pessoa</label>
+                <div class="row">
+                    <div class="col-4 pl-0">
+                        <select formControlName="tipo" (change)="formatDocument($event)" id="select-tipo-pessoa-cadastro-cliente" class="form-control">
+                            <option value="CNPJ">Jurídica</option>
+                            <option value="CPF">Física</option>
+                        </select>
+                    </div>
+                    <div class="col-8 p-0">
+                        <input formControlName="numDocumento1" placeholder="{{documentLabel1}}" (blur)="consultaCnpj($event)" name="numDocumento1" type="text" [mask]="documentMask" [dropSpecialCharacters]="false" class="form-control">
+                        <div *ngIf="error && form.get('numDocumento1').invalid" class="error">Verifique este campo!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-4 pl-0">
+                        <label>Tipo Empresa</label>
+                        <select formControlName="tipo_empresa" class="form-control">
+                            <option *ngFor="let t of tipo_empresa" value="{{t.id}}">{{t.label}}</option>
+                        </select>
+                        <div *ngIf="error && form.get('tipo_empresa').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                    <div class="col-8 p-0">
+                        <label>Inscrição Estadual</label>
+                        <input formControlName="numDocumento2" placeholder="{{documentLabel2}}" name="numDocumento2" type="text" class="form-control" maxlength="20">
+                        <div *ngIf="error && form.get('numDocumento2').invalid" class="error">Verifique este campo!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>{{nomeLabel1}}</label>
+                <input formControlName="nome1" name="nome1" type="text" maxlength="60" class="form-control">
+                <div *ngIf="error && form.get('nome1').invalid" class="error">Verifique este campo!</div>
+            </div>
+            <div *ngIf="nomeLabel2" class="form-group">
+                <label>{{nomeLabel2}}</label>
+                <input formControlName="nome2" name="nome2" type="text" maxlength="60" class="form-control">
+                <div *ngIf="error && form.get('nome2').invalid" class="error">Verifique este campo!</div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input formControlName="email" name="email" type="email" maxlength="200" class="form-control">
+                <div *ngIf="error && form.get('email').invalid" class="error">Verifique este campo!</div>
+            </div>
+            <div class="form-group mt-3">
+                <div class="row">
+                    <div class="col-12 pl-0 pr-0">
+                        <table class="table table-hover table-sm" [innerHtml]="tableInfoDoc"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="row">
+                <div class="col-8 pl-0">
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input formControlName="endereco" name="endereco" type="text" maxlength="150" class="form-control">
+                        <div *ngIf="errorMsg && form.get('endereco').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+                <div class="col-4 pr-0">
+                    <div class="form-group">
+                        <label>Número</label>
+                        <input formControlName="numero" name="numero" type="text" maxlength="10" class="form-control">
+                        <div *ngIf="errorMsg && form.get('numero').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-8 pl-0">
+                    <div class="form-group">
+                        <label>Bairro</label>
+                        <input formControlName="bairro" name="bairro" type="text" maxlength="150" class="form-control">
+                        <div *ngIf="errorMsg && form.get('bairro').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+                <div class="col-4 pr-0">
+                    <div class="form-group">
+                        <label>CEP</label>
+                        <input formControlName="cep" name="cep" type="text" mask="00000-000" [dropSpecialCharacters]="true" class="form-control">
+                        <div *ngIf="errorMsg && form.get('cep').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-8 pl-0">
+                    <div class="form-group">
+                        <label>Complemento</label>
+                        <input formControlName="complemento" name="complemento" type="text" maxlength="100" class="form-control">
+                        <div *ngIf="errorMsg && form.get('complemento').invalid" class="error">Verifique este campo!
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4 pr-0">
+                    <div class="form-group">
+                        <label>Contato</label>
+                        <input formControlName="contato" name="contato" type="text" maxlength="50" class="form-control">
+                        <div *ngIf="errorMsg && form.get('contato').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4 pl-0">
+                    <div class="form-group">
+                        <label>UF</label>
+                        <select formControlName="uf" name="uf" (change)="searchCities()" class="form-control">
+                            <option *ngFor="let uf of ufs" value="{{uf}}">{{ uf }}</option>
+                        </select>
+                        <div *ngIf="errorMsg && form.get('uf').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+                <div class="col-8 pr-0">
+                    <div class="form-group">
+                        <label>Cidade</label>
+                        <select formControlName="cidade" id="cidade" name="cidade" class="form-control">
+                            <option *ngFor="let city of cities" value="{{city.id}}">{{ city.nome }}</option>
+                        </select>
+                        <div *ngIf="errorMsg && form.get('cidade').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4 pl-0">
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input formControlName="ddd" name="ddd" type="text" mask="00" placeholder="DDD" class="form-control">
+                        <div *ngIf="errorMsg && form.get('ddd').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+                <div class="col-8 pr-0">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <input formControlName="telefone" name="telefone" type="text" mask="00000-0000" [validation]="false" [dropSpecialCharacters]="false" placeholder="Número" class="form-control">
+                        <div *ngIf="errorMsg && form.get('telefone').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4 pl-0">
+                    <div class="form-group">
+                        <label>Whatsapp</label>
+                        <input formControlName="dddWhatsapp" name="dddWhatsapp" type="text" mask="00" placeholder="DDD" class="form-control">
+                        <div *ngIf="errorMsg && form.get('dddWhatsapp').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+                <div class="col-8 pr-0">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <input formControlName="telefoneWhatsapp" name="telefoneWhatsapp" type="text" mask="00000-0000" [validation]="false" [dropSpecialCharacters]="false" placeholder="Número" class="form-control">
+                        <div *ngIf="errorMsg && form.get('telefoneWhatsapp').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4 pl-0">
+                    <div class="form-group">
+                        <label>Suframa</label>
+                        <input formControlName="suframa" name="suframa" type="text" class="form-control" data-toggle="tooltip" data-placement="top" title="Apenas para clientes inscritos no suframa">
+                        <div *ngIf="errorMsg && form.get('suframa').invalid" class="error">Verifique este campo!</div>
+                    </div>
+                </div>
+                <div class="col-8 pr-0">
+                    <div class="form-group">
+                        <label>Referências Comerciais</label>
+                        <input maxlength="255" formControlName="observacao" name="observacao" type="text" class="form-control">
+                        <div *ngIf="errorMsg && form.get('observacao').invalid" class="error">Verifique este campo!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <button class="btn btn-primary" [disabled]="usuarioService.loading">{{ usuarioService.loading ? 'Aguarde...'
+                : 'Cadastrar' }}</button>
+        </div>
+    </div>
+</form>

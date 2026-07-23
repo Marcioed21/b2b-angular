@@ -1,0 +1,68 @@
+#img-login-logo {
+    max-height: 80px;
+}
+
+#login-gcc {
+    width: 340px;
+    height: 386px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -193px;
+    margin-left: -170px;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    padding: 25px 40px 0 40px;
+    z-index: 1;
+    -webkit-box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.5);
+    box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    padding: 0.75rem 1rem 0.25rem 1rem !important;
+}
+
+.modal-body {
+    padding: 1rem 1rem 1rem 1rem !important;
+}
+
+
+/*#login-gcc-pin {
+    width: 340px;
+    height: 120px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: calc(-120px + -130px);
+    margin-left: -170px;
+    z-index: 2;
+    text-align: center;
+}*/
+
+#bg {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+}
+
+#bg img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    min-width: 50%;
+    min-height: 50%;
+}
+
+.boxActions {
+    font-size: 0.8rem;
+    height: 80px;
+    display: table-cell;
+    width: 260px;
+    vertical-align: middle;
+    margin-top: 5px;
+}

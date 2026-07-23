@@ -1,0 +1,14 @@
+.error {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: red;
+}
+.list-group-item+.list-group-item {
+    border-width: 1px !important;
+}
+.btn-edit-order {
+    margin-left: 4px;
+}
+.btn-edit-order i {
+    font-size: 1rem;
+}

@@ -1,0 +1,8 @@
+{
+    "NAME": "lojaregenerativa",
+    "API": "https://rest.lojaregenerativa.com.br/",
+    "API_IMAGENS": "https://lojaregenerativa.com.br/images/",
+    "API_BRANCH": "eh37vsdfEW6jh7mQx9HDfmbThZjkREfGyTDSbtYs-lojaregenerativa",
+    "APIKEY_FRETE": "wMduVBsJUHdRQxFcjRmTWGqpbY2gHcw5Pz9nLsVxKKds7wefcsKYJZdxPQq8",
+    "registroLogin": true
+}

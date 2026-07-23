@@ -1,0 +1,371 @@
+<div class="container mt-1">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="pt-2" style="background-color: white;"></div>
+            <div class="pt-0 pl-2 pr-1 pb-5" style="background-color: white; border-left: 1px solid black;">
+                <div class="row mt-2">
+                    <!--Imagens do produto-->
+                    <div class="col-lg-1 col-4 pl-2 pr-2 mb-3">
+                        <div id="listaImagens" (click)="changeColorPhoto($event)"></div>
+                    </div>
+                    <!--Produto-->
+                    <div class="col-lg-3 col-8 mb-3 pr-0">
+                        <div *ngIf="corSelecionada.sources.length; else elseBlockImg">
+                            <div class="d-lg-block d-none col-12 col-lg-12">
+                                <div id="carousel-imagem-produto-cor" data-ride="carousel" class="carousel slide">
+                                    <div class="carousel-inner">
+                                        <div *ngFor="let src of corSelecionada.sources" class="carousel-item {{ src.classe }}">
+                                            <a id="ekkoLightbox" href="{{src.value}}" class="d-block w-100 product" data-toggle="lightbox" data-gallery="example-gallery">
+                                                <img src="{{src.value}}" class="img-fluid">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a class="carousel-control-prev" href="#carousel-imagem-produto-cor" role="button" data-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="sr-only">Anterior</span>
+                                </a>
+                                <a class="carousel-control-next" href="#carousel-imagem-produto-cor" role="button" data-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="sr-only">Próximo</span>
+                                </a>
+                            </div>
+                        </div>
+                        <ng-template #elseBlockImg>
+                            <div>
+                                <img src="assets/no-product-image.jpg" class="img-fluid">
+                            </div>
+                        </ng-template>
+                        <div class="mb-1">
+                            <h4 class="mb-0">{{product.descricao}}</h4>
+                            <div><span class="ref">Ref.: {{product.referencia}}</span></div>
+                            <div *ngIf="pedido && pedido.tabela && product.tabelasPrecos && product.tabelasPrecos[pedido.tabela.id] && product.tabelasPrecos[pedido.tabela.id].preco else elseBlockPrecoPadrao">
+                                <div *ngIf="product.tabelasPrecos[pedido.tabela.id].precoPromocional; else elseBlockPreco">
+                                    <span class="moneyOff">R${{product.tabelasPrecos[pedido.tabela.id].preco|currency:'BRL':''}}</span>
+                                    <span class="money1 ml-1">R${{product.tabelasPrecos[pedido.tabela.id].precoPromocional|currency:'BRL':''}}</span>
+                                </div>
+                                <ng-template #elseBlockPreco>
+                                    <span class="money">R${{preco|currency:'BRL':''}}</span>
+                                </ng-template>
+                                <div *ngIf="mostraLabelImposto; else elseBlockImposto">
+                                    <div *ngFor="let item of ufsImpostosMap | keyvalue">
+                                        <div class="moneyImposto">
+                                            + R${{item.value|currency:'BRL':''}} - {{item.key}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-template #elseBlockImposto>
+                                    <div *ngIf="this.SITE.mostraImpostoDetalhado" class="div-produto-imposto">
+                                        <div *ngFor=" let imposto of ufsImpostosMap[ufSelected]">
+                                            <div class="moneyImposto" *ngIf="imposto.valor">
+                                                {{imposto.tipo}}: + R${{imposto.valor|currency:'BRL':''}}
+                                            </div>
+                                        </div>
+                                        <div class="money" *ngIf="ufsImpostosMap[ufSelected]">
+                                            Total: R${{valorTotal|currency:'BRL':''}}
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </div>
+                            <ng-template #elseBlockPrecoPadrao>
+                                <div *ngIf="tabelaPadrao && product.tabelasPrecos && product.tabelasPrecos[tabelaPadrao] && product.tabelasPrecos[tabelaPadrao].preco && mostraPreco">
+                                    <div *ngIf="product.tabelasPrecos[tabelaPadrao].precoPromocional; else elseBlockPreco2">
+                                        <span class="moneyOff">R${{product.tabelasPrecos[tabelaPadrao].preco|currency:'BRL':''}}</span>
+                                        <span class="money1 ml-1">R${{product.tabelasPrecos[tabelaPadrao].precoPromocional|currency:'BRL':''}}</span>
+                                    </div>
+                                    <ng-template #elseBlockPreco2>
+                                        <!-- Preço -->
+                                        <span class="money">R${{product.tabelasPrecos[tabelaPadrao].preco|currency:'BRL':''}}</span>
+                                    </ng-template>
+                                </div>
+                            </ng-template>
+                        </div>
+                        <div class="mt-2" style="font-size: 0.8rem;">
+                            <div *ngIf="product.observacoes && product.observacoes.length > descr1Limit; else elseBlockObs2" class="mb-4">
+                                <div class="obsproduto1 mb-3" style="white-space:pre-wrap;">
+                                    <div class="collapse mb-1" id="collapseObs2" aria-expanded="false">
+                                        <simple-html [whiteSpace]="descr1WhiteSpace" [html]="product.observacoes">
+                                        </simple-html>
+                                    </div>
+                                    <a role="button" class="collapsed mt-2 btn btn-outline-secondary btn-sm" data-toggle="collapse" href="#collapseObs2" aria-expanded="false" aria-controls="collapseObs2"></a>
+                                </div>
+                            </div>
+                            <ng-template #elseBlockObs2>
+                                <div class="mb-4" style="white-space:pre-wrap;">{{product.observacoes}}</div>
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 mt-2">
+                        <div *ngIf="pedido && pedido.tabela && pedido.filial && product.ativo && product.tabelasPrecos[pedido.tabela.id] && product.tabelasPrecos[pedido.tabela.id].preco > 0" class="grade mb-2">
+                            <div style="overflow: auto;" class="mb-2">
+                                <div class="float-right">
+                                    <button (click)="limparGrade()" class="btn btn-sm btn-outline-secondary" style="font-size: 0.8rem !important;">Limpar grade</button>
+                                </div>
+                                <div *ngIf="corSelecionada" class="float-right pr-4" style="margin-top: 5px;">
+                                    <label style="font-size: 0.8rem;">Cor selecionada:</label> {{corSelecionada.descricao}}
+                                </div>
+                            </div>
+                            <form *ngIf="corSelecionada" (ngSubmit)="onSubmit()" [formGroup]="form">
+                                <div *ngFor="let est of estampas" class="grade-item">
+                                    <div class="text-center mb-1 grade-item-estampa" style="border-top: 1px solid #dee2e6;">
+                                        Estampa: {{est.codigo}} - {{est.descricao}}
+                                    </div>
+                                    <table class="table table-hover table-sm table-striped mb-2">
+                                        <tr>
+                                            <th></th>
+                                            <th *ngFor="let tam of tamanhos" style="text-align:center;">
+                                                {{ tam.tamanho }}
+                                            </th>
+                                        </tr>
+                                        <tbody>
+                                            <tr *ngFor="let cli of clientes">
+                                                <td>{{cli[SITE.identificacaoCliente]}}</td>
+                                                <td *ngFor="let tam of tamanhos">
+                                                    <div *ngVar="corSelecionada.cor + '@' + est.id + '@' + tam.tamanho + '@' + cli.id as IDFIELD">
+                                                        <div class="form-group mb-0 text-center">
+                                                            <input type="number" min="0" step="{{multiplo}}" formControlName="{{IDFIELD}}" name="{{IDFIELD}}" [class.errorForm]="error && form.get(IDFIELD).invalid" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tr *ngIf="SITE.mostraEstoqueDigitacao">
+                                            <th>ESTOQUE</th>
+                                            <th *ngFor="let tam of tamanhos" style="text-align:center;">
+                                                <div *ngVar="formQuantidade[corSelecionada.cor + '@' + est.id + '@' + tam.tamanho] as QUANT">
+                                                    {{ (this.SITE.quantidadeMaximaGrade > 0 && QUANT >= this.SITE.quantidadeMaximaGrade) ? this.SITE.quantidadeMaximaGrade + '*' : QUANT }}
+                                                </div>
+                                            </th>
+                                        </tr>
+                                        <tr *ngIf="pedido.tipo.precoDivergente">
+                                            <td>R$ MÍNIMO</td>
+                                            <th *ngFor="let tam of tamanhos" style="text-align:center;">
+                                                <div *ngVar="'min' + corSelecionada.cor + '@' + est.id + '@' + tam.tamanho as IDFIELD">
+                                                    <div class="form-group mb-0 text-center">
+                                                        <div class="form-group mb-0 text-center" style="color: orange;">
+                                                            {{precosDivergentes[IDFIELD]}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </th>
+                                        </tr>
+                                        <tr *ngIf="pedido.tipo.precoDivergente">
+                                            <td>R$ VENDA</td>
+                                            <th *ngFor="let tam of tamanhos" style="text-align:center;">
+                                                <div *ngVar="'ideal' + corSelecionada.cor + '@' + est.id + '@' + tam.tamanho as IDFIELD">
+                                                    <div class="form-group mb-0 text-center moneyVerde" style="font-size:0.8rem;">
+                                                        {{precosDivergentes[IDFIELD]}}
+                                                    </div>
+                                                </div>
+                                            </th>
+                                        </tr>
+                                        <tr *ngIf="pedido.tipo.precoDivergente">
+                                            <th></th>
+                                            <th *ngFor="let tam of tamanhos" style="text-align:center;">
+                                                <div *ngVar="'precoDiv@' + corSelecionada.cor + '@' + est.id + '@' + tam.tamanho as IDFIELD">
+                                                    <div class="form-group mb-0 text-center">
+                                                        <input type="text" formControlName="{{IDFIELD}}" name="{{IDFIELD}}" maxlength="14" onkeyup="mask(this, money);" onkeydown="mask(this, money);" autocomplete="off" class="form-control precoMoney" style="font-weight: bold; color:blue;" [class.errorForm]="error && form.get(IDFIELD).invalid">
+                                                    </div>
+                                                </div>
+                                            </th>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div *ngIf="error" class="alert alert-primary" role="alert">
+                                    {{errorMsg}}
+                                </div>
+
+                                <div class="text-right mt-4">
+                                    <button class="btn btn-primary">Adicionar ao carrinho</button>
+                                </div>
+                            </form>
+                        </div>
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <a class="nav-item nav-link active" data-toggle="tab" href="#nav-descricao" role="tab" aria-controls="nav-descricao" aria-selected="true">
+                                    Descrição
+                                </a>
+                                <a class="nav-item nav-link" data-toggle="tab" href="#nav-ficha" role="tab" aria-controls="nav-ficha" aria-selected="false">
+                                    Ficha Técnica
+                                </a>
+                                <a *ngIf="securityService.hasToken()" class="nav-item nav-link" data-toggle="tab" href="#nav-detalhes" role="tab" aria-controls="nav-detalhes" aria-selected="false">
+                                    Detalhes
+                                </a>
+                                <a class="nav-item nav-link" data-toggle="tab" href="#nav-imagens" role="tab" aria-controls="nav-imagens" aria-selected="false">
+                                    Imagens
+                                </a>
+                            </div>
+                        </nav>
+                        <div class="tab-content" id="nav-tabContent">
+                            <div class="tab-pane fade show active p-1" [style.margin-top]="descr2MarginTop + 'px'" id="nav-descricao" role="tabpanel" aria-labelledby="navDescricao">
+                                <div *ngIf="product.observacoesSite && product.observacoesSite.length > descr2Limit; else elseBlockObs" style="overflow-x:auto;" class="mb-4">
+                                    <div class="obsproduto2 mb-3 pl-1">
+                                        <div class="collapse mb-1" id="collapseObs" aria-expanded="false">
+                                            <simple-html [whiteSpace]="descr2WhiteSpace" [html]="product.observacoesSite">
+                                            </simple-html>
+                                        </div>
+                                        <a role="button" id="btn-collapsed" class="collapsed mt-2 btn btn-outline-secondary btn-sm" data-toggle="collapse" href="#collapseObs" aria-expanded="false" aria-controls="collapseObs"></a>
+                                    </div>
+                                </div>
+                                <ng-template #elseBlockObs>
+                                    <div class="mb-4">
+                                        <simple-html [whiteSpace]="descr2WhiteSpace" [html]="product.observacoesSite">
+                                        </simple-html>
+                                    </div>
+                                </ng-template>
+                            </div>
+                            <div *ngIf="securityService.hasToken()" class="tab-pane fade p-1 mt-3" id="nav-detalhes" role="tabpanel" aria-labelledby="navDetalhes">
+                                <div *ngIf="SITE.mostraEstoqueDigitacao" class="grade">
+                                    <table class="table table-sm" style="margin-bottom: 10px;">
+                                        <thead>
+                                            <tr>
+                                                <th style="font-size: inherit;">Estoque</th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                    <div *ngFor="let fil of filiais" style="border-top: 1px solid #dee2e6;" class="mb-3">
+                                        <div class="mb-1 grade-item-estampa float-left">{{fil.codigo}} - {{fil.nome}}
+                                        </div>
+                                        <div *ngFor="let est of product.estampas">
+                                            <div class="text-center mb-1 grade-item-estampa float-right">Estampa: {{est.codigo}} - {{est.descricao}}</div>
+                                            <table class="table table-hover table-sm table-striped mb-2">
+                                                <tr>
+                                                    <th></th>
+                                                    <th *ngFor="let tam of product.tamanhos" style="text-align:center;">
+                                                        {{ tam.tamanho }}
+                                                    </th>
+                                                </tr>
+                                                <tbody>
+                                                    <tr *ngFor="let cor of product.cores">
+                                                        <td>{{cor.codigo}} - {{cor.descricao}}</td>
+                                                        <td *ngFor="let tam of tamanhos" class="text-center">
+                                                            {{ getEstoqueSimpleString(cor.id, est.id, tam.tamanho, fil.id) }}
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="!SITE.mostraEstoqueDigitacao" class="row">
+                                    <div class="col-sm-6 mb-2">
+                                        <div *ngIf="product.cores" class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Cores</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let cor of product.cores">
+                                                        <td>{{cor.descricao}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div *ngIf="product.estampas" class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Estampas</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let e of product.estampas">
+                                                        <td>{{e.descricao}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div *ngIf="product.tamanhos" class="table-responsive">
+                                            <table class="table table-sm table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Tamanhos</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let tam of product.tamanhos">
+                                                        <td>{{tam.tamanho}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade p-1 mt-3" id="nav-imagens" role="tabpanel" aria-labelledby="navImagens">
+                                <div *ngIf="product.imagens.length > 0" class="row">
+                                    <div *ngFor="let img of product.imagens; let i = index" class="col-sm-3 mb-3">
+                                        <div class="card text-white {{(i==0 ? 'bg-primary' : 'bg-secondary')}}">
+                                            <div class="card-body">
+                                                <a id="ekkoLightbox" href="{{API_IMAGENS}}produtos/{{img.nome}}" data-toggle="lightbox" data-gallery="example-gallery">
+                                                    <img src="{{API_IMAGENS}}produtos/{{img.nome}}" class="img-fluid">
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade p-1 mt-3" id="nav-ficha">
+                                <div class="table-responsive">
+                                    <table *ngIf="product.fichaTecnica" class="table table-sm">
+                                        <tbody>
+                                            <tr *ngFor="let item of product.fichaTecnica">
+                                                <td><b>{{item.key}}</b></td>
+                                                <td>{{item.value}}</td>
+                                            </tr>
+                                            <!-- <tr *ngIf="product.caracteristicas.colecao">
+                                                <td><b>Coleção</b></td>
+                                                <td>{{product.caracteristicas.colecao.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.departamento">
+                                                <td><b>Departamento</b></td>
+                                                <td>{{product.caracteristicas.departamento.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.divisao">
+                                                <td><b>Divisão</b></td>
+                                                <td>{{product.caracteristicas.divisao.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.grupo">
+                                                <td><b>Grupo</b></td>
+                                                <td>{{product.caracteristicas.grupo.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.marca">
+                                                <td><b>Marca</b></td>
+                                                <td>{{product.caracteristicas.marca.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.tipo">
+                                                <td><b>Tipo</b></td>
+                                                <td>{{product.caracteristicas.tipo.descricao}}</td>
+                                            </tr> -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <a *ngIf="!this.securityService.hasToken()" routerLink="/login" role="button" id="btn-entrar" class="mt-2 ml-2 btn btn-outline-secondary btn-sm"> Entrar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmDelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Deseja abandonar digitação?</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-footer">
+                <button (click)="canDeactivateObs.next(true)" type="button" data-dismiss="modal" class="btn btn-outline-primary">Ok</button>
+                <button type="canDeactivateObs.next(false)" data-dismiss="modal" class="btn btn-primary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

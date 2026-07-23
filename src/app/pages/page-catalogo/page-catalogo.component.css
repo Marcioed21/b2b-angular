@@ -1,0 +1,146 @@
+.ref {
+    color: silver;
+}
+.panel-heading {
+    display: block;
+    position: relative;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    padding-bottom: 3px;
+}
+.panel-heading:after {
+    position: absolute;
+    top: 50%;
+    margin-top: -14px;
+    font-family: IcoFont !important;
+    font-size: 1.2rem;
+    right: -2px;
+    -webkit-transition: all;
+    -o-transition: all;
+    transition: all;
+    -webkit-transition-duration: 250ms;
+    transition-duration: 250ms;
+}
+.panel-heading:after {
+    content: "\ea99";
+    -webkit-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+}
+.panel-heading.collapsed:after {
+    content: "\ea99";
+    -webkit-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+    -o-transform: rotate(180deg);
+    transform: rotate(180deg);
+}
+.menu-filtro {
+    margin-bottom: 8px;
+}
+.menu-filtro .list-group label {
+    padding: 5px 0;
+    border: none;
+}
+.menu-filtro .list-group label .badge {
+    float: right;
+    margin-top: 2px;
+}
+.produto {
+    transition: 0.3s;
+}
+.produto:hover {
+    -webkit-box-shadow: 2px 2px 5px 0px rgba(0,0,0,0.1);
+    -moz-box-shadow: 2px 2px 5px 0px rgba(0,0,0,0.1);
+    box-shadow: 2px 2px 5px 0px rgba(0,0,0,0.1);
+}
+.produto .produto-img img {
+    position:absolute;
+    left:50%;
+    transform: translate(-50%, 0%);
+    -webkit-transition: opacity 0.2s ease-in-out;
+    -moz-transition: opacity 0.2s ease-in-out;
+    -o-transition: opacity 0.2s ease-in-out;
+    transition: opacity 0.2s ease-in-out;
+}
+.produto .produto-img img.top:hover {
+    opacity:0;
+}
+.produto .produto-img {
+    position: relative;
+    margin: 0 auto;
+}
+.info1 {
+    font-size: 0.8rem;
+}
+.dropleft .dropdown-toggle::before {
+    display: none;
+}
+.badge .descr1 {
+    font-size: 0.7rem;
+}
+.badge.badge-light {
+    font-size: 0.7rem;
+    margin-left: 2px;
+    cursor: pointer;
+}
+.filtroDescr .badge.badge-primary {
+    margin-right: 4px;
+    margin-bottom: 2px;
+}
+.filtroDescrBusca a i {
+    font-size: 1.25rem;
+}
+.filtroDescrBusca span {
+    font-size: 1.25rem;
+    margin-right: 4px;
+}
+.vermelho{
+    color:red;
+}
+.verde{
+    color:green;
+}
+.indisponivel{
+    opacity: 0.6;
+}
+.gcc-produtos table th, .gcc-produtos table td {
+    font-size: 0.8rem;
+}
+.inputGrade {
+    width: 50px;
+    height: 50px;
+    color: #000;
+    padding: 6px 2px;
+    text-align: center;
+}
+.gcc-produtos table img {
+    max-height: 50px;
+}
+.errorForm {
+    background-color: #ffbebe;
+}
+.gcc-produtos table tbody{
+    border-top: none;
+}
+/*.gcc-produtos table tbody tr{
+    background-color: rgba(0,0,0,0.00);
+}
+.gcc-produtos table tbody tr:hover{
+    background-color: rgba(0,0,0,0.05);
+}*/
+.gcc-produtos table thead th{
+    border-bottom: 1px solid #dee2e6;
+}
+.gcc-produtos .refDescr a{
+    font-size: 0.8rem !important;
+}
+.gcc-produtos .refDescr a:hover{
+    text-decoration: underline !important;
+}
+.moneyImposto {
+    color: red;
+    font-weight: bold;
+    font-size: 0.7rem;
+}

@@ -1,0 +1,147 @@
+<div class="container mt-4 mb-5">
+    <h4>Novo Pedido</h4>
+    <div *ngIf="error" class="alert alert-primary" role="alert">
+        {{errorMsg}}
+    </div>
+    <form (ngSubmit)="onSubmit()" [formGroup]="form">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="form-group mb-1">
+                    <label>{{SITE.labelCliente}}</label>
+                    <input [(ngModel)]="typingCliente" [ngModelOptions]="{standalone: true}" [typeaheadAsync]="true" [typeahead]="clientesUsuario" typeaheadOptionField="{{'cliente' + SITE.identificacaoCliente}}" isAnimated="true" (typeaheadOnSelect)="onSelect($event)" (typeaheadNoResults)="typeaheadNoResults($event)"
+                        id="cliente" autocomplete="off" placeholder="Digite o nome do cliente" class="form-control">
+                </div>
+                <div *ngIf="noResult" class="alert alert-info">Nenhum registro encontrado!</div>
+                <div *ngIf="!selectedCliente" class="card card-block card-header p-0 mb-3">
+                    <div class="alert m-3">Selecione um ou mais!</div>
+                </div>
+                <div *ngIf="selectedCliente" class="card card-block card-header p-0 mb-2">
+                    <div *ngIf="errorClienteTabela" class="alert alert-danger mb-2">Clientes com tabela de preço diferente!
+                    </div>
+                    <div *ngIf="errorClienteBloqueado" class="alert alert-danger mb-2">Cliente bloqueado!</div>
+                    <div class="row pt-2">
+                        <div class="col-lg-4">
+                            <div class="form-group mb-1">
+                                <label>Código</label><br>
+                                <b>{{selectedCliente.codigo}}</b>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="form-group mb-1">
+                                <label>Nome</label><br> {{selectedCliente.nome}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>{{selectedCliente.tipoDocumento}}</label><br> {{selectedCliente.numDocumento}}
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Fantasia</label><br> {{selectedCliente.fantasia}}
+                            </div>
+                        </div>
+                        <div *ngIf="selectedCliente.cidade" class="col-lg-4">
+                            <div class="form-group">
+                                <label>Cidade</label><br> {{selectedCliente.cidade.nome}} - {{selectedCliente.cidade.uf}}
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="selectedCliente.enderecos.length > 0; else enderecoElseBlock" class="row">
+                        <table class="table table-hover table-condensed mb-0">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Selecione um endereço</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="width: 40px;">
+                                        <input type="radio" value="{{selectedCliente.idEnderecoErp}}" [(ngModel)]="clienteIdErp[selectedCliente.id]" [ngModelOptions]="{standalone: true}">
+                                    </td>
+                                    <td>
+                                        <h6>{{selectedCliente.endereco}} {{selectedCliente.numero}}</h6>
+                                        {{selectedCliente.cidade.uf}} - {{selectedCliente.cidade.nome}} ({{selectedCliente.cep}}), {{selectedCliente.bairro}}
+                                    </td>
+                                </tr>
+                                <tr *ngFor="let a of selectedCliente.enderecos">
+                                    <td style="width: 40px;">
+                                        <input type="radio" value="{{a.idEnderecoErp}}" [(ngModel)]="clienteIdErp[selectedCliente.id]" [ngModelOptions]="{standalone: true}">
+                                    </td>
+                                    <td>
+                                        <h6>{{a.endereco}} {{a.numero}}</h6>
+                                        {{a.cidade.uf}} - {{a.cidade.nome}} ({{a.cep}}), {{a.bairro}}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ng-template #enderecoElseBlock>
+                        <table *ngIf="selectedCliente.endereco" class="table table-hover table-condensed mb-0">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Selecione um endereço</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="width: 40px;">
+                                        <input type="radio" value="{{selectedCliente.idEnderecoErp}}" [(ngModel)]="clienteIdErp[selectedCliente.id]" [ngModelOptions]="{standalone: true}">
+                                    </td>
+                                    <td>
+                                        <h6>{{selectedCliente.endereco}} {{selectedCliente.numero}}</h6>
+                                        {{selectedCliente.cidade.uf}} - {{selectedCliente.cidade.nome}} ({{selectedCliente.cep}}), {{selectedCliente.bairro}}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </ng-template>
+                </div>
+                <div id="clientes" *ngIf="listCliente.length" class="mb-3">
+                    <span *ngFor="let c of listCliente" class="badge badge-primary" tooltip="{{c['cliente' + SITE.identificacaoCliente]}}" placement="bottom">
+                        <span (click)="selecionaCliente(c)" class="descr">{{c[SITE.identificacaoCliente]}}</span>
+                    <span class="badge badge-light" (click)="excluiCliente(c)">X</span>
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div *ngIf="filiais.length>1" class="form-group">
+                    <label>{{SITE.labelFilial}}</label>
+                    <select id="filial" formControlName="filial" class="form-control" (change)="selecionaFilial($event.target.value)">
+                        <option value=""></option>
+                        <option *ngFor="let f of filiais" value="{{f.id}}">{{f.codigo}} - {{f.descricao}}</option>
+                    </select>
+                    <div *ngIf="error && form.get('filial').invalid" class="error">Verifique este campo!</div>
+                </div>
+                <div *ngIf="tabelas.length>1" class="form-group">
+                    <label>{{SITE.labelTabela}}</label>
+                    <select id="tabela" formControlName="tabela" class="form-control">
+                        <option value=""></option>
+                        <option *ngFor="let t of tabelas" value="{{t.id}}">{{t.codigo}} - {{t.descricao}}</option>
+                    </select>
+                    <div *ngIf="error && form.get('tabela').invalid" class="error">Verifique este campo!</div>
+                </div>
+                <div *ngIf="pedidoTiposUsuario.length > 1" class="form-group">
+                    <label>{{SITE.labelPedidoTipo}}</label>
+                    <select id="pedidoTipo" formControlName="pedidoTipo" class="form-control">
+                        <option *ngFor="let t of pedidoTiposUsuario" value="{{t.id}}">{{t.tipo}} - {{t.descricao}}
+                        </option>
+                    </select>
+                    <div *ngIf="error && form.get('pedidoTipo').invalid" class="error">Verifique este campo!</div>
+                </div>
+                <div *ngIf="SITE.mostraDataEntrega" class="form-group">
+                    <label>Data de Entrega</label>
+                    <input type="text" class="form-control" bsDatepicker formControlName="dataEntrega" [minDate]="dataEntregaMinDate" [daysDisabled]="dataEntregaDaysDisable" [bsConfig]="{ isAnimated: true, dateInputFormat: 'DD/MM/YYYY', adaptivePosition: true }">
+                    <div *ngIf="error && form.get('dataEntrega').invalid" class="error">Verifique este campo!</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <button class="btn btn-primary btn-lg">Abrir Pedido</button>
+            </div>
+        </div>
+    </form>
+</div>

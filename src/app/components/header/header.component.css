@@ -1,0 +1,380 @@
+.div-header-menu:hover>.div-login-menu {
+    display: block;
+}
+
+.sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999999;
+}
+
+.sticky+.content {
+    padding-top: 102px;
+}
+
+.overlay {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    overflow-y: auto;
+    overflow-x: hidden;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.offcanvas {
+    height: 100%;
+    width: 0;
+    top: 0;
+    left: 0;
+    background-color: #ffffff;
+    position: fixed;
+    z-index: 3;
+    overflow-x: hidden;
+    transition: .3s;
+    padding-top: 20px;
+}
+
+.main-menu {
+    list-style: none;
+    padding-left: 0;
+    flex-direction: column;
+}
+
+.main-menu a {
+    color: inherit !important;
+    -webkit-transition: color;
+    -o-transition: color;
+    transition: color;
+    -webkit-transition-duration: 300ms;
+    transition-duration: 300ms;
+}
+
+.main-menu li {
+    display: block;
+    width: 100%;
+}
+
+.main-menu>li>a {
+    padding: 14px 20px 14px 30px;
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 500;
+    position: relative;
+}
+
+.main-menu a:hover {
+    background-color: #eee;
+}
+
+.sub-menu>a {
+    position: relative;
+}
+
+.sub-menu>a:before,
+.sub-menu>a:after {
+    position: absolute;
+    top: 50%;
+    margin-top: -14px;
+    font-family: IcoFont !important;
+    font-size: 1.4rem;
+    right: 15px;
+    -webkit-transition: all;
+    -o-transition: all;
+    transition: all;
+    -webkit-transition-duration: 250ms;
+    transition-duration: 250ms;
+}
+
+.sub-menu>a:before {
+    content: "\eaa0";
+    -webkit-transform: scale(1);
+    -ms-transform: scale(1);
+    -o-transform: scale(1);
+    transform: scale(1);
+}
+
+.sub-menu>a:after {
+    content: "\ea99";
+    -webkit-transform: scale(0);
+    -ms-transform: scale(0);
+    -o-transform: scale(0);
+    transform: scale(0);
+}
+
+.sub-menu.toggled>a:before {
+    content: "\eaa0";
+    -webkit-transform: scale(0);
+    -ms-transform: scale(0);
+    -o-transform: scale(0);
+    transform: scale(0);
+}
+
+.sub-menu.toggled>a:after {
+    content: "\ea99";
+    -webkit-transform: scale(1);
+    -ms-transform: scale(1);
+    -o-transform: scale(1);
+    transform: scale(1);
+}
+
+.sub-menu ul {
+    list-style: none;
+    display: none;
+    padding: 0;
+}
+
+.sub-menu ul>li>a {
+    padding: 8px 20px 8px 40px;
+    font-size: 1rem;
+    font-weight: 500;
+    display: block;
+}
+
+.main-menu li ul li ul li a {
+    font-size: 0.9rem;
+    padding-left: 50px;
+}
+
+.sub-menu.active>ul {
+    display: block;
+}
+
+.icons {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.icons a:not(.dropdown-item) {
+    color: inherit !important;
+}
+
+.icons a i {
+    font-size: 23px;
+}
+
+.icons .iconnav i,
+.icons .iconcog i {
+    font-size: 26px;
+}
+
+.icons .iconcart {
+    width: 50px;
+    height: 30px;
+}
+
+.icons .iconcart i {
+    font-size: 30px;
+    display: block;
+}
+
+.icons .iconcart .badge {
+    position: relative;
+    font-size: 10px;
+    top: -40px;
+    left: 18px;
+}
+
+
+/*
+.icons .iconcart {
+    padding-right: 0 !important;
+}
+.iconfinal {
+    padding-left: 5px !important;
+    padding-right: 0 !important;
+}
+.iconlastlg {
+    padding-right: 0 !important;
+}
+@media (min-width: 992px) {
+    .icons:not(.dropdown) a {
+        padding-right: 1px;
+    }
+}
+.icons:not(.dropdown) a {
+    padding-right: 8px;
+}*/
+
+#gcc-header .container .row {
+    min-height: 65px;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.logomarca {
+    max-height: 55px;
+}
+
+@media (max-width: 960px) {
+    .logomarca {
+        padding-left: 10px;
+    }
+    /*#gcc-header .container .row {
+        min-height: 65px;
+        padding-right: 10px;
+    }*/
+}
+
+#gcc-header .col-lg-8,
+.col-lg-2 {
+    padding-left: 0;
+    padding-right: 0;
+    position: unset;
+}
+
+.gcc-menu-horizontal {
+    padding-top: 1px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.gcc-menu-horizontal li {
+    list-style: none;
+}
+
+.gcc-menu-horizontal ul {
+    padding: 0;
+    margin: 0;
+}
+
+.gcc-menu-horizontal a {
+    text-decoration: none;
+}
+
+.gcc-menu-horizontal>ul {
+    display: table;
+    width: 100%;
+}
+
+.gcc-menu-horizontal>ul>li {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.gcc-menu-horizontal>ul>li>a,
+.gcc-menu-horizontal>ul>li>span {
+    color: #3c3c3c;
+    display: inline-block;
+    margin-left: 10px;
+    padding-top: 3px;
+    padding-bottom: 4px;
+    white-space: nowrap;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: all .2s ease-out;
+    position: relative;
+    cursor: pointer;
+}
+
+.gcc-menu-horizontal>ul>li>a:before,
+.gcc-menu-horizontal>ul>li>span:before {
+    opacity: 0;
+    filter: alpha(opacity=0);
+    transition: all .2s ease-out;
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    height: 10px;
+    border-radius: 10px;
+}
+
+.gcc-menu-horizontal>ul>li:hover>a:before,
+.gcc-menu-horizontal>ul>li:hover>span:before {
+    opacity: 1;
+    filter: alpha(opacity=100);
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+}
+
+
+/*22222
+.gcc-menu-horizontal ul li ul a {
+    border-radius: 10px;
+}*/
+
+.gcc-menu-horizontal>ul>li>ul {
+    display: none;
+}
+
+.gcc-menu-horizontal>ul>li:hover>ul {
+    display: block;
+}
+
+.gcc-menu-horizontal>ul>li:hover>a,
+.gcc-menu-horizontal>ul>li:hover>span {
+    color: #000;
+}
+
+.gcc-menu-horizontal>ul>li>ul {
+    border-top: 1px #888888 solid;
+    border-bottom: 1px #888888 solid;
+    position: absolute;
+    left: 0;
+    z-index: 300;
+    background-color: #fff;
+    width: 100%;
+    text-align: left;
+    padding-top: 20px;
+    padding-bottom: 30px;
+    padding-left: 22%;
+    padding-right: 5%;
+}
+
+.gcc-menu-horizontal>ul>li>ul>li {
+    display: block;
+    margin-bottom: 0;
+}
+
+.gcc-menu-horizontal .nochilds {
+    display: inline-block !important;
+}
+
+.gcc-menu-horizontal .nochilds a,
+.gcc-menu-horizontal .nochilds span {
+    font-weight: normal !important;
+}
+
+.gcc-menu-horizontal>ul>li>ul>li>ul>li:first-child {
+    padding-left: 1%;
+}
+
+.gcc-menu-horizontal>ul>li>ul>li a,
+.gcc-menu-horizontal>ul>li>ul>li span {
+    color: #262626;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    display: inline-block;
+    padding: 6px 25px;
+    cursor: pointer;
+    margin: 0;
+    transition: all .2s ease-out;
+}
+
+.gcc-menu-horizontal>ul>li>ul>li a:hover,
+.gcc-menu-horizontal>ul>li>ul>li span:hover {
+    background: #eeeeee;
+}
+
+.gcc-menu-horizontal>ul>li>ul>li>ul>li a,
+.gcc-menu-horizontal>ul>li>ul>li>ul>li span {
+    font-weight: normal;
+}
+
+.gcc-menu-horizontal>ul>li>ul>li>ul>li {
+    display: inline-block;
+}

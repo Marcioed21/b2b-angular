@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<project default="main">
+
+	<property name="host" value="191.252.203.224" />
+	<property name="password" value="5LYrK#MaHR!9vt@" />
+	<condition property="angular.executable" value="ng.cmd" else="ng">
+		<os family="windows" />
+	</condition>
+
+	<target name="main">
+		<antcall target="envia"></antcall>
+		<antcall target="ajeita">
+			<param name="project" value="starracer" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="rjepi" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="zeedog" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="ladeira" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="mormaii" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="souoikos" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="lojaregenerativa" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="ziptoys" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="gumpmotors" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="starracerprevenda" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="belles" />
+		</antcall>
+		<antcall target="ajeita">
+			<param name="project" value="grupoecoa" />
+		</antcall>
+		<antcall target="additensindex"></antcall>
+	</target>
+
+	<target name="envia">
+
+		<echo>Limpando appconfig...</echo>
+		<delete file="dist/b2b-frontend/appconfig-v2.json" />
+		<delete file="dist/b2b-frontend/appconfig-v3.json" />
+		<delete file="dist/b2b-frontend/appconfig-v4.json" />
+		<delete file="dist/b2b-frontend/appconfig-v5.json" />
+		<delete file="dist/b2b-frontend/appconfig-v6.json" />
+
+		<echo>Limpando pasta images...</echo>
+		<delete dir="dist/b2b-frontend/images" />
+
+		<echo>Limpando custom.css...</echo>
+		<delete file="dist/b2b-frontend/custom.css" />
+
+		<echo>Compactando...</echo>
+		<tar destfile="dist/dist.tar" basedir="dist/b2b-frontend" />
+
+		<echo>Enviando producao...</echo>
+		<scp file="dist/dist.tar" todir="root@${host}:/var/www" keyfile="/home/pratico02/desenvolvimento/agilb2b.pem" trust="true" verbose="true" />
+
+	</target>
+
+	<target name="ajeita">
+		<echo>Limpando e extraindo pasta ${project}...</echo>
+		<sshexec host="${host}" username="root" keyfile="/home/pratico02/desenvolvimento/agilb2b.pem" trust="true" command="cd /var/www/html/${project}/loja &amp;&amp; rm -fr *.js styles.*.css *.svg *.woff *.woff2 *.ttf *.eot *.png *.gif &amp;&amp; tar -xf /var/www/dist.tar -C /var/www/html/${project}/loja" />
+	</target>
+
+	<target name="additensindex">
+
+		<!--starracer-->
+		<copy file="dist/b2b-frontend/index.html" tofile="dist/index.html" overwrite="true" />
+		<replace file="dist/index.html">
+			<replacetoken>
+				<![CDATA[<noscript>Please enable JavaScript</noscript>]]>
+			</replacetoken>
+			<replacevalue>
+				<![CDATA[
+				<noscript>Please enable JavaScript</noscript>
+				<script src="https://www.googletagmanager.com/gtag/js?id=UA-174167428-1"></script>
+				<script>
+					window.dataLayer = window.dataLayer || [];
+					function gtag(){dataLayer.push(arguments);}
+					gtag('js', new Date());
+					gtag('config', 'UA-174167428-1');
+				</script>
+				]]>
+			</replacevalue>
+		</replace>
+		<echo>Consertando index starracer analitics...</echo>
+		<scp file="dist/index.html" todir="root@${host}:/var/www/html/starracer/loja" keyfile="/home/pratico02/desenvolvimento/agilb2b.pem" trust="true" verbose="true" />
+	</target>
+
+</project>

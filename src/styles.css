@@ -1,0 +1,213 @@
+body {
+    background-color: #ffffff;
+}
+#gcc-header {
+    background-color: #ffffff;
+}
+#gcc-footer {
+    background-color: #f3f3f3;
+}
+body {
+    color: #212529 !important;
+    padding-right: 0 !important;
+}
+#gcc {
+    opacity: 0;
+    transition: 0.5s;
+}
+@media (min-width: 992px) {
+    .container {
+        max-width: 95%;
+    }
+}
+@media (min-width: 1200px) {
+    .container {
+        width: 98%;
+        max-width: 1452px;
+        min-width: 1150px;
+    }
+    .col-xl-118 {
+        flex: 0 0 12.5%;
+        max-width: 12.5%;
+    }
+}
+.container {
+    padding-left: 0;
+    padding-right: 0;
+}
+.row {
+    margin-right: 0;
+    margin-left: 0;
+}
+a {
+    text-decoration: none;
+    transition: 0.2s;
+}
+a:hover {
+    text-decoration: none !important;
+}
+.gcc-links1 a {
+    padding: 5px 0;
+    color: inherit !important;
+    font-size: 1.1rem;
+}
+.gcc-links1 a i {
+    font-size: 1.4rem;
+}
+.gcc-links1 a:hover, .gcc-links2 a:hover {
+    padding-left: 10px;
+}
+.gcc-links2 a {
+    padding: 2px 0;
+    color: inherit !important;
+}
+.gcc-slider-produto .slick-prev {
+    left: 20px;
+    top: 40%;
+    z-index: 1;
+}
+.gcc-slider-produto .slick-next {
+    right: 40px;
+    top: 40%;
+    z-index: 1;
+}
+.gcc-slider-produto .slick-prev:before, .slick-next:before {
+    font-size: 40px;
+}
+.slick-slide {
+    box-shadow: none;
+    border-color:none;
+    color: none;
+    background: none;
+    outline:none;
+}
+.slick-slide, .slick-slide *{ outline: none !important; }
+.slick-dots li button:before {
+    font-size: 12px;
+}
+.btn i {
+    font-size: 1.2rem;
+}
+.money {
+    font-weight: bold;
+}
+.money-green {
+    font-weight: bold;
+    color: green;
+}
+.money1 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: green;
+}
+.money2 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: green;
+}
+.moneyOff {
+    font-size: 0.9rem;
+    text-decoration: line-through;
+    color: #888;
+}
+.gcc-menudrop.dropdown-menu {
+    position: static; 
+    display: block; 
+    border-radius: 10px;
+    padding-left: 8px;
+    padding-right: 8px;
+    width: 100%;
+}
+@media (max-width: 992px) {
+    .gcc-menudrop.dropdown-menu .dropdown-item {
+        display: inline;
+        padding: 0.25rem 0.5rem;
+    }
+}
+.gcc-menudrop.dropdown-menu .active:hover {
+    color:#fff !important;
+}
+.input-group-text {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left: 0 !important;
+    cursor: pointer;
+}
+.input-group-text {
+    height: calc(1.5em + .75rem + 2px);
+}
+.input-group-text i {
+    font-size: 18px;
+}
+label {
+    margin-bottom: .2rem !important;
+}
+.modal-header .close span {
+    font-size: 1.6rem;
+}
+#listaImagens{
+    margin-bottom: 75px;
+}
+#listaImagens .slick-dots {
+    min-width: 100px;
+    height: 30px;
+    bottom: -70px;
+    left: -10px;
+}
+#listaImagens .slick-prev:before, .slick-next:before {
+    color: #000000 !important;
+    margin: 0 auto;
+}
+#listaImagens .slick-prev {
+    left: 2px !important;
+    top: 465px !important;
+}
+#listaImagens .slick-next {
+    right: 19px !important;
+    top: 465px !important;
+}
+#listaImagens .slick-prev:before {
+    font-size: 35px;
+}
+#listaImagens .slick-next:before {
+    font-size: 35px;
+}
+#listaImagens .miniatura {
+    overflow:hidden; width:82px; height:110px; margin:0 auto;
+}
+#listaImagens .miniatura a img {
+    max-height: 95px;
+    margin: 0 auto;
+}
+#listaImagens .nostock {
+    background-image: url('assets/no-stock.png');
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    position: relative;
+}
+#listaImagens .nostock a img {
+    opacity: 0.6;
+}
+.bs-datepicker-predefined-btns .btn:last-child {
+    display: none;
+}
+.bs-datepicker-body table tr td:first-child {
+    display: none;
+}
+.bs-datepicker-body table tr th:first-child {
+    display: none;
+}
+.pagination {
+    justify-content: center;
+}
+.img-fluid-gcc{
+    width: 100%;
+    max-width: 80px;
+    height: auto;
+}
+.ekko-lightbox-nav-overlay a {
+    opacity: 0.2;
+}
+.ekko-lightbox-nav-overlay a span {
+    font-size: 2.5rem;   
+}

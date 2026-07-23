@@ -1,0 +1,204 @@
+<div class="container mt-1 mb-5">
+    <div class="row">
+        <div class="col-lg-12 pt-4">
+
+            <table>
+                <tr>
+                    <td>
+                        <button routerLink="/s/{{hash}}/catalogo" type="button" class="btn btn-outline-secondary pb-1"><i style="font-size: 24px;" class="icofont-rounded-left"></i></button>
+                    </td>
+                    <td>
+                        <h4 class="pl-2" style="margin-top: 6px;">Catálogo Compartilhado</h4>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="pt-2"></div>
+            <div>
+                <div class="row mt-2">
+                    <!--Imagens do produto-->
+                    <div class="col-lg-1 col-4 pl-2 pr-2 mb-3">
+                        <div id="listaImagens" (click)="changeColorPhoto($event)"></div>
+                    </div>
+                    <!--Produto-->
+                    <div class="col-lg-3 col-8 mb-3 pr-0">
+                        <div *ngIf="corSelecionada; else elseBlockImg">
+                            <div class="d-none d-lg-block">
+                                <a id="chicoZoom" href="{{corSelecionada.src}}" class="product">
+                                    <img src="{{corSelecionada.src}}" class="img-fluid">
+                                </a>
+                            </div>
+                            <div class="d-lg-none">
+                                <a id="ekkoLightbox" href="{{corSelecionada.src}}" data-toggle="lightbox" data-gallery="example-gallery">
+                                    <img src="{{corSelecionada.src}}" class="img-fluid">
+                                </a>
+                            </div>
+                        </div>
+                        <ng-template #elseBlockImg>
+                            <div>
+                                <img src="assets/no-product-image.jpg" class="img-fluid">
+                            </div>
+                        </ng-template>
+                        <div *ngIf="isOk" class="mb-1">
+                            <h4 class="mb-0">{{product.descricao}}</h4>
+                            <div><span class="ref">Ref.: {{product.referencia}}</span></div>
+                            <div *ngIf="mostraPreco">
+                                <div *ngIf="precoPromocional else elseBlockPreco">
+                                    <span class="moneyOff">R${{preco|currency:'BRL':''}}</span>
+                                    <span class="money1 ml-1">R${{precoPromocional|currency:'BRL':''}}</span>
+                                </div>
+                                <ng-template #elseBlockPreco>
+                                    <span class="money">R${{preco|currency:'BRL':''}}</span>
+                                </ng-template>
+                            </div>
+                        </div>
+                        <div class="mt-2" style="font-size: 0.8rem;">
+                            <div *ngIf="product.observacoes && product.observacoes.length > 400; else elseBlockObs2" class="mb-4">
+                                <div class="obs mb-3" style="white-space:pre-wrap;">
+                                    <div class="collapse mb-1" id="collapseObs2" aria-expanded="false">
+                                        <div class="teste">{{product.observacoes | slice:0:400}} ...</div>{{product.observacoes}}</div>
+                                    <a role="button" class="collapsed mt-2 btn btn-outline-secondary btn-sm" data-toggle="collapse" href="#collapseObs2" aria-expanded="false" aria-controls="collapseObs2"></a>
+                                </div>
+                            </div>
+                            <ng-template #elseBlockObs2>
+                                <div class="mb-4" style="white-space:pre-wrap;">{{product.observacoes}}</div>
+                            </ng-template>
+                        </div>
+                    </div>
+
+                    <div *ngIf="isOk" class="col-lg-8 mt-2">
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <a class="nav-item nav-link active" data-toggle="tab" href="#nav-descricao" role="tab" aria-controls="nav-descricao" aria-selected="true">
+                                    Descrição
+                                </a>
+                                <a class="nav-item nav-link" data-toggle="tab" href="#nav-detalhes" role="tab" aria-controls="nav-detalhes" aria-selected="false">
+                                    Detalhes
+                                </a>
+                                <a class="nav-item nav-link" data-toggle="tab" href="#nav-imagens" role="tab" aria-controls="nav-imagens" aria-selected="false">
+                                    Imagens
+                                </a>
+                            </div>
+                        </nav>
+                        <div class="tab-content" id="nav-tabContent">
+                            <div class="tab-pane fade show active p-3 mt-2" id="nav-descricao" role="tabpanel" aria-labelledby="navDescricao">
+                                <div *ngIf="product.observacoesSite && product.observacoesSite.length > 400; else elseBlockObs" class="mb-4">
+                                    <div class="obsproduto2 mb-3 pl-1 obs">
+                                        <div class="collapse mb-1" id="collapseObs" aria-expanded="false">
+                                            <simple-html [whiteSpace]="false" [html]="product.observacoesSite"> </simple-html>
+                                        </div>
+                                        <a role="button" class="collapsed mt-2 btn btn-outline-secondary btn-sm" data-toggle="collapse" href="#collapseObs" aria-expanded="false" aria-controls="collapseObs"></a>
+                                    </div>
+                                </div>
+                                <ng-template #elseBlockObs>
+                                    <div class="mb-4" style="white-space:pre-wrap;">{{product.observacoesSite}}</div>
+                                </ng-template>
+                                <div class="table-responsive">
+                                    <table *ngIf="product.caracteristicas" class="table table-sm">
+                                        <tbody>
+                                            <tr *ngIf="product.caracteristicas.categoria">
+                                                <td><b>Categoria</b></td>
+                                                <td>{{product.caracteristicas.categoria.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.colecao">
+                                                <td><b>Coleção</b></td>
+                                                <td>{{product.caracteristicas.colecao.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.departamento">
+                                                <td><b>Departamento</b></td>
+                                                <td>{{product.caracteristicas.departamento.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.divisao">
+                                                <td><b>Divisão</b></td>
+                                                <td>{{product.caracteristicas.divisao.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.grupo">
+                                                <td><b>Grupo</b></td>
+                                                <td>{{product.caracteristicas.grupo.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.marca">
+                                                <td><b>Marca</b></td>
+                                                <td>{{product.caracteristicas.marca.descricao}}</td>
+                                            </tr>
+                                            <tr *ngIf="product.caracteristicas.tipo">
+                                                <td><b>Tipo</b></td>
+                                                <td>{{product.caracteristicas.tipo.descricao}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade p-3 mt-2" id="nav-detalhes" role="tabpanel" aria-labelledby="navDetalhes">
+                                <div class="row">
+                                    <div class="col-sm-6 mb-2">
+                                        <div *ngIf="product.cores" class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Cores</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let cor of product.cores">
+                                                        <td>{{cor.descricao}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div *ngIf="product.estampas" class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Estampas</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let e of product.estampas">
+                                                        <td>{{e.descricao}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div *ngIf="product.tamanhos" class="table-responsive">
+                                            <table class="table table-sm table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Tamanhos</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let tam of product.tamanhos">
+                                                        <td>{{tam.tamanho}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade p-3 mt-2" id="nav-imagens" role="tabpanel" aria-labelledby="navImagens">
+                                <div *ngIf="product.imagens.length > 0" class="row">
+                                    <div *ngFor="let img of product.imagens; let i = index" class="col-sm-3 mb-3">
+                                        <div class="card text-white {{(i==0 ? 'bg-primary' : 'bg-secondary')}}">
+                                            <div class="card-body">
+                                                <a id="ekkoLightbox" href="{{API_IMAGENS}}produtos/{{img.nome}}" data-toggle="lightbox" data-gallery="example-gallery">
+                                                    <img src="{{API_IMAGENS}}produtos/{{img.nome}}" class="img-fluid">
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

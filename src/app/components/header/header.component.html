@@ -1,0 +1,117 @@
+<slider-superior [ativo]="isSliderSuperior" [values]="arrSliderSuperior" [interval]="intervalSliderSuperior" [fontSize]="fontSizeSliderSuperior" [backgroundColor]="backgroundColorSliderSuperior">
+</slider-superior>
+<div id="gcc-header" class="shadow-sm">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-2 col-4">
+                <a routerLink="">
+                    <img id="gcc-logo-agilb2b" src="{{API_IMAGENS}}logo.png" class="logomarca img-fluid" />
+                </a>
+            </div>
+            <div class="col-lg-8 d-none d-lg-block">
+                <div class="gcc-menu-horizontal">
+                    <ul>
+                        <li *ngFor="let m of menu">
+                            <a *ngIf="m.link; else elseBlockM" (click)="refreshMenu()" routerLink="{{m.link}}" title="{{m.label}}">{{m.label}}</a>
+                            <ng-template #elseBlockM>
+                                <a *ngIf="m.external" target="_blank" (click)="refreshMenu()" href="{{m.external}}" title="{{m.label}}">{{m.label}}</a>
+                            </ng-template>
+                            <ul *ngIf="m.childs.length > 0">
+                                <li *ngFor="let m1 of m.childs">
+                                    <a *ngIf="m1.link; else elseBlockM1" (click)="refreshMenu()" routerLink="{{m1.link}}" title="{{m1.label}}">{{m1.label}}</a>
+                                    <ng-template #elseBlockM1>
+                                        <a *ngIf="m1.external" target="_blank" (click)="refreshMenu()" href="{{m1.external}}" title="{{m1.label}}">{{m1.label}}</a>
+                                    </ng-template>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2 col-8">
+                <div class="icons">
+                    <div *ngIf="securityService.hasToken()" class="dropdown pr-3 div-header-menu" style="margin-top: 3px;">
+                        <a href="" class="dropdown-toggle" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="icofont-ui-user"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right div-login-menu" aria-labelledby="dropdownMenuLink">
+                            <a *ngIf="SITE.cliente" routerLink="/novo-cliente" class="dropdown-item" href="#">Novo
+                                Cliente</a>
+                            <a routerLink="/meus-dados" class="dropdown-item" href="#">Minha conta</a>
+                            <a href="javascript:void(0);" (click)="logout()" class="dropdown-item">Sair</a>
+                        </div>
+                    </div>
+                    <div *ngIf="!securityService.hasToken()" class="dropdown pr-3 div-header-menu" style="margin-top: 3px;">
+                        <a href="" class="dropdown-toggle" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="icofont-ui-user"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right div-login-menu p-3" aria-labelledby="dropdownMenuLink" style="width: 260px;">
+                            {{SITE.mensagemLogin ? SITE.mensagemLogin : "pra ver seus pedidos e ter uma experiência personalizada, acesse sua conta :)" }}
+                            <a routerLink="/login" class="btn text-center dropdown-item mt-3" [style.backgroundColor]="backgroundColorSliderSuperior" style="color:#ffffff">Entrar</a>
+                            <a *ngIf="MISC.registroLogin" routerLink="/login" class="btn text-center dropdown-item mt-2" data-toggle="modal" data-target="#cadastraModal">Cadastrar</a>
+                        </div>
+                    </div>
+                    <a href="javascript:void(0);" data-toggle="modal" data-target="#searchModal" style="margin-top: 3px;" class="pr-3" (click)="cleanBusca()"><i
+                            class="{{SITE.iconSearch}}"></i></a>
+                    <a routerLink="{{router.url == '/carrinho' ? '/catalogo' : '/carrinho'}}" class="iconcart" tooltip="{{pedido ? 'Pedido #' + pedido.id + ' selecionado!' : 'Selecione um pedido!'}}" placement="bottom">
+                        <i class="{{SITE.iconCart}}"></i>
+                        <span class="badge badge-primary">{{cartTotalItems}}</span>
+                    </a>
+                    <a href="javascript:void(0);" (click)="openNav()" class="iconnav pr-3 d-lg-none"><i
+                            class="icofont-navigation-menu"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="myCanvasNav" class="overlay" (click)="closeOffcanvas()" style="width: 0%; opacity: 0;"></div>
+<div id="myOffcanvas" class="offcanvas" style="width: 0%;">
+    <ul class="main-menu">
+        <li *ngFor="let m of menu" class="sub-menu">
+            <a *ngIf="m.childs.length; else elseBlockM0" href="javascript:void(0);" title="{{m.label}}" data-ma-action="submenu-toggle">{{m.label}}</a>
+            <ng-template #elseBlockM0><a (click)="closeOffcanvas()" routerLink="{{m.link}}" title="{{m.label}}">{{m.label}}</a></ng-template>
+            <ul *ngIf="m.childs.length">
+                <li *ngFor="let m1 of m.childs">
+                    <a (click)="closeOffcanvas()" routerLink="{{m1.link}}" title="{{m1.label}}">{{m1.label}}</a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <form (submit)="search()">
+                            <div class="input-group mb-4">
+                                <input id="searchModalField" type="text" [(ngModel)]="busca" name="busca" class="form-control" placeholder="O que você está procurando?" style="font-size:1.5rem !important;" aria-label="O que está procurando?">
+                                <div class="input-group-append">
+                                    <span (click)="search()" class="input-group-text" style="font-size:1.5rem !important;">
+                                        <i class="icofont-search"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="cadastraModal" tabindex="-1" role="dialog" aria-labelledby="cadastraModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cadastro</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="p-2 pb-3">
+                <novo-cliente [registro]="true"></novo-cliente>
+            </div>
+        </div>
+    </div>
+</div>

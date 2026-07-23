@@ -1,0 +1,6 @@
+{
+    "NAME": "b2b",
+    "API": "http://localhost:8089/",
+    "API_IMAGENS": "http://localhost:4200/images/",
+    "API_BRANCH": "mqLd9UZG8vw9RRkYUFdc9hKdbstrZsRbFtZEXQWH-b2b"
+}

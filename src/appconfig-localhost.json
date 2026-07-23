@@ -1,0 +1,9 @@
+{
+    "NAME": "starracer",
+    "API": "http://192.168.0.108:8089/",
+    "API_IMAGENS": "https://lojaregenerativa.com.br/images/",
+    "API_FRETE": "http://192.168.0.108:8888",
+    "API_BRANCH": "eh37vsdfEW6jh7mQx9HDfmbThZjkREfGyTDSbtYs-lojaregenerativa",
+    "APIKEY_FRETE": "wMduVBsJUHdRQxFcjRmTWGqpbY2gHcw5Pz9nLsVxKKds7wefcsKYJZdxPQq8",
+    "gtagId": "UA-174167428-1"
+}

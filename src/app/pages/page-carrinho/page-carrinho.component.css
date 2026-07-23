@@ -1,0 +1,16 @@
+.modo2 .table tbody+tbody, .modo2 .table th, .modo2 .table td {
+    border-top: none !important;
+    border-bottom: none !important;
+    padding: unset !important;
+}
+.modo2 .table th, .modo2 .table td, .modo2 .table b, .modo2 .btn-sm {
+    font-size: 0.9rem !important;
+}
+.modo2 hr {
+    margin-top: unset !important;
+    margin-bottom: unset !important;
+}
+.modo2 label {
+    font-weight: bold;
+    font-size: 0.8rem;
+}

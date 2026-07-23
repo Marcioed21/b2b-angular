@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.editorconfig
+.attach_pid*
+.vscode/
+e2e/
+*.rar
+*.zip

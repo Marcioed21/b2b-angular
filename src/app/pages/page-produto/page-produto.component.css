@@ -1,0 +1,170 @@
+.carousel-control-next,
+.carousel-control-prev {
+    filter: invert(100%);
+    height: 100%;
+}
+
+.ref {
+    font-size: 0.9rem;
+    color: silver;
+}
+
+.moneyVerde {
+    color: green;
+}
+
+.moneyImposto {
+    color: red;
+    font-weight: bold;
+}
+
+.moneyBig {
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin-left: 6px;
+}
+
+.moneyComum {
+    text-decoration: line-through;
+    font-size: 1rem;
+}
+
+.itemEstoque {
+    font-style: italic;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.icofont-whatsapp {
+    color: green;
+}
+
+.icofont-facebook {
+    color: #4267b2;
+}
+
+.table thead th {
+    border-bottom: none;
+}
+
+.grade .form-group .form-control {
+    /*padding: .375rem .30rem;*/
+    color: #000;
+    padding: 6px 2px;
+    text-align: center;
+}
+
+.grade table th,
+.grade table th div {
+    font-size: 0.7rem;
+}
+
+.grade table td {
+    padding: .2rem;
+}
+
+.grade table td,
+.grade .grade-item-estampa {
+    font-size: 0.8rem;
+}
+
+.errorForm {
+    background-color: #ffbebe;
+}
+
+.grade .form-group .form-control::placeholder {
+    /* Chrome, Firefox, Opera, Safari 10.1+ */
+    color: #ccc;
+    opacity: 1;
+    /* Firefox */
+}
+
+.grade .form-group .form-control:-ms-input-placeholder {
+    /* Internet Explorer 10-11 */
+    color: #ccc;
+}
+
+.grade .form-group .form-control::-ms-input-placeholder {
+    /* Microsoft Edge */
+    color: #ccc;
+}
+
+.card-body {
+    padding: 0.25rem !important;
+}
+
+.obsproduto1 div {
+    height: 100px;
+}
+
+#collapseObs {
+    min-height: 340px;
+}
+
+.obsproduto1 .collapse {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+
+.obsproduto1 .collapse.show {
+    height: auto;
+}
+
+#btn-collapsed.collapsed:after {
+    content: '+ Informações';
+}
+
+#btn-collapsed:not(.collapsed):after {
+    content: '- Informações';
+}
+
+#btn-entrar {
+    width: 150px;
+}
+
+#btn-entrar:hover {
+    color: white;
+}
+
+.obsproduto1 a {
+    font-size: 0.8rem;
+}
+
+
+/*
+está em app.component.ts
+.obsproduto2 div {
+    height: 185px;
+}*/
+
+.obsproduto2 .collapse {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+
+.obsproduto2 .collapse.show {
+    height: auto;
+}
+
+.obsproduto2 a {
+    font-size: 0.8rem;
+}
+
+
+/*.precoDivergenteMin {
+    background-color: #f9fdbf;
+}
+.precoDivergenteIdeal {
+    background-color: #cdffc3;
+}*/
+
+.precoMoney {
+    font-size: .8rem !important;
+}
+
+
+/*.obs .collapse.show .teste, .obs .collapsing .teste{
+    display: none;
+}*/

@@ -1,0 +1,7 @@
+{
+    "NAME": "zeedog",
+    "API": "https://rest.zeedog.com.br/",
+    "API_IMAGENS": "https://atacado.zeedog.com.br/images/",
+    "API_BRANCH": "QswLQePRzuRzSELPtXafc7tkq8UhsFqSWwupAU5L-zeedog",
+    "miscCadCliNoAutEndereco": true
+}
